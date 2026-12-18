@@ -1,0 +1,365 @@
+1. Vernier Callipers (Diameter of Sphere/Cylinder)
+	1. Find the least count (\(LC\)) of the Vernier callipers and note any zero error.
+	2. Grip the sphere/cylinder gently between the lower jaws and note the Main Scale Reading (\(MSR\)) and Vernier Scale Coincidence (\(VSC\)).
+	3. Calculate total reading (\(MSR + VSC \times LC\)), apply zero correction, and average three perpendicular readings.
+2. Vernier Callipers (Internal Diameter and Depth of Beaker)
+	1. Use the upper internal jaws to measure the internal diameter (\(D\)) at two perpendicular positions.
+	2. Extend the depth strip into the beaker until its base touches the bottom and note the depth (\(h\)).
+	3. Apply zero error correction and calculate internal volume using \(V = \pi (D/2)^2 h\).
+3. Screw Gauge (Diameter of Wire)
+	1. Determine pitch, least count (\(LC\)), and zero error of the screw gauge.
+	2. Place the wire between the anvil and spindle, turn the ratchet until it clicks, and record Linear Scale Reading (\(LSR\)) and Circular Scale Reading (\(CSR\)).
+	3. Compute diameter (\(LSR + CSR \times LC\)), apply zero correction, and average readings across multiple points.
+4. Screw Gauge (Thickness of Sheet/Lamina)
+	1. Measure the thickness (\(t\)) of the sheet at four different points using the screw gauge and calculate the mean corrected thickness.
+	2. Trace the lamina's outline onto a millimeter graph sheet and count full and half-or-more squares to find surface area (\(A\)).
+	3. Multiply area by mean thickness (\(V = A \times t\)) to find volume.
+5. Spherometer (Radius of Curvature)
+	1. Place the spherometer on a flat glass plate, lower the central screw until it touches the surface, and note the zero reading.
+	2. Place it on the curved surface, adjust the screw to touch the surface, and record the vertical height (\(h\)).
+	3. Press the three outer legs onto paper to measure the mean distance (\(l\)) between them, then calculate \(R = \frac{l^2}{6h} + \frac{h}{2}\).
+6. Beam Balance (Mass of Two Objects)
+	1. Release the beam arrest and adjust the balancing screws until the pointer swings equally on both sides of the central zero mark.
+	2. Place the first object on the left pan and add standard weights to the right pan until equilibrium is restored.
+	3. Sum the weights on the right pan to record mass, then repeat for the second object.
+7. Parallelogram Law of Forces
+	1. Suspend two known weights (\(P\) and \(Q\)) over two pulleys and hang the unknown weight (\(W\)) from the central knot.
+	2. Place a sheet behind the strings, mark the thread directions once stationary, and construct a parallelogram to scale.
+	3. Measure the diagonal length and convert it using the scale to determine the unknown weight.
+8. Inclined Plane (Downward Gravitational Force)
+	1. Set the inclined plane to a fixed angle (\(\theta \)) and place a roller of known mass on it attached via a string over a pulley to a scale pan.
+	2. Add weights to the pan until the roller just begins to move upward, and again until it just moves downward.
+	3. Average the two total pan weights to find the downward force (\(W \sin \theta\)) and repeat for different angles.
+9. Force of Limiting Friction
+	1. Place a wooden block of known weight on a horizontal surface and attach a string over a pulley to a weight pan.
+	2. Add weights gradually to the pan until the block just begins to slide, noting the limiting friction force (\(F\)).
+	3. Add extra weights on top of the block to increase normal reaction (\(R\)), repeat, and plot \(F\) vs. \(R\).
+10. Hooke's Law / Helical Spring Constant
+	1. Suspend a helical spring vertically with a pointer attached at the bottom next to a millimeter scale.
+	2. Add slotted weights step-by-step and record the pointer position during both loading and unloading.
+	3. Plot load (\(F\)) vs. mean extension (\(l\)) and calculate the spring constant (\(k = F/l\)) from the slope.
+11. Simple Pendulum
+	1. Suspend a metal bob from a rigid support, measure the effective length (\(L\)), and displace the bob slightly (\(<15^{\circ }\)).
+	2. Use a stopwatch to measure the time taken for 20 complete oscillations and calculate the time period (\(T\)).
+	3. Repeat for different lengths, plot \(L\) vs. \(T^{2}\), and calculate \(g = 4\pi^2 (L/T^2)\).
+12. Boyle's Law
+	1. Trap a fixed volume of dry air in the closed graduated tube of the Boyle's law apparatus using mercury.
+	2. Raise or lower the open mercury reservoir to change pressure and note the mercury levels in both limbs along with air volume (\(V\)).
+	3. Calculate total pressure (\(P = H \pm h\)) and verify that \(P \times V\) remains constant.
+13. Specific Heat Capacity of a Solid
+	1. Weigh a dry calorimeter with stirrer (\(m_{1}\)), half-fill it with water, reweigh (\(m_{2}\)), and note initial temperature (\(T_{1}\)).
+	2. Heat a weighed solid (\(m_{s}\)) in boiling water to temperature \(T_{2}\) and quickly transfer it into the calorimeter.
+	3. Stir gently, record the highest steady mixture temperature (\(T_{3}\)), and calculate specific heat using heat lost = heat gained.
+14. Cooling Curve of Hot Water
+	1. Pour hot water (around \(80^{\circ }\text{C}\)) into a calorimeter fitted with a stirrer and thermometer.
+	2. Stir continuously and record the water temperature every minute as it cools down toward room temperature.
+	3. Plot temperature vs. time to obtain the cooling curve and observe the decreasing rate of cooling.
+15. Ohm's Law
+	1. Connect a battery, key, rheostat, ammeter, and resistance wire in series, with a voltmeter in parallel across the wire.
+	2. Close the key, adjust the rheostat to obtain a suitable current (\(I\)), and record the voltmeter reading (\(V\)).
+	3. Take five sets of \(V\) and \(I\) readings, plot a \(V\)–\(I\) graph, and calculate resistance (\(R = V/I\)).
+16. Resistors in Series and Parallel
+	1. Measure the individual resistances (\(R_1, R_2\)) of two resistors using the Ohm's law circuit.
+	2. Connect \(R_{1}\) and \(R_{2}\) in series, measure \(V\) and \(I\) for three rheostat settings, and verify \(R_s = R_1 + R_2\).
+	3. Reconnect \(R_{1}\) and \(R_{2}\) in parallel, measure \(V\) and \(I\), and verify \(\frac{1}{R_p} = \frac{1}{R_1} + \frac{1}{R_2}\).
+17. Resistance Per Unit Length of a Wire
+	1. Measure the exact length (\(L\)) of the given resistance wire using a meter scale.
+	2. Connect it in an Ohm's law circuit, record multiple \(V\) and \(I\) pairs, and find resistance (\(R\)) from the \(V\)–\(I\) graph slope.
+	3. Divide the total resistance by length (\(R/L\)) to get resistance per unit length.
+18. Resistivity of a Wire
+	1. Measure the length (\(L\)) of the wire with a scale and its radius (\(r\)) using a screw gauge.
+	2. Determine the wire's resistance (\(R\)) from a \(V\)–\(I\) graph using an Ohm's law setup.
+	3. Calculate specific resistance (resistivity) using \(\rho = \frac{R \pi r^2}{L}\).
+19. Galvanometer Resistance and Figure of Merit (Half-Deflection Method)
+	1. Connect a battery, high resistance box (\(R\)), galvanometer (\(G\)), and key (\(K_{1}\)) in series; connect a shunt box (\(S\)) and key (\(K_{2}\)) across \(G\).
+	2. With \(K_{2}\) open, adjust \(R\) for an even full deflection (\(\theta \)), then close \(K_{2}\) and adjust \(S\) until deflection drops to \(\theta/2\) to find \(G = \frac{RS}{R-S}\).
+	3. Calculate the figure of merit using \(k = \frac{E}{(R+G)\theta}\).
+20. Conversion of Galvanometer into Ammeter
+	1. Calculate the required shunt resistance \(S = \frac{I_g G}{I - I_g}\) using the galvanometer's resistance (\(G\)) and full-scale current (\(I_{g}\)).
+	2. Cut a resistance wire of length corresponding to \(S\) and connect it in parallel across the galvanometer terminals.
+	3. Verify the converted ammeter by connecting it in series with a standard ammeter and rheostat.
+21. Conversion of Galvanometer into Voltmeter
+	1. Calculate the required high series resistance \(R = \frac{V}{I_g} - G\) for the desired voltage range (\(V\)).
+	2. Connect a resistance box set to \(R\) in series with the galvanometer.
+	3. Verify the converted voltmeter by connecting it in parallel with a standard voltmeter across a variable supply.
+22. Sonometer (Frequency of AC Mains)
+	1. Stretch a sonometer wire over two bridges with a known tension (\(T\)) and place an electromagnet powered by AC mains near the center.
+	2. Adjust the distance (\(l\)) between the bridges until the wire vibrates with maximum amplitude (resonance).
+	3. Measure linear mass density (\(m\)) of the wire and calculate AC frequency using \(f = \frac{1}{4l}\sqrt{\frac{T}{m}}\).
+23. Focal Length of a Concave Mirror
+	1. Mount the concave mirror on an optical bench and place an object needle beyond its center of curvature.
+	2. Move the image needle until parallax between the inverted real image and the tip of the image needle is removed.
+	3. Measure object distance (\(u\)) and image distance (\(v\)), then calculate \(f = \frac{uv}{u+v}\).
+24. Focal Length of a Convex Mirror
+	1. Place an object needle, a convex lens, and the convex mirror in line on an optical bench to form an inverted image coinciding with the object needle.
+	2. Note the position of the convex mirror, then remove it without disturbing the object or lens.
+	3. Locate the real image formed by the convex lens alone; the distance between the mirror's old position and this image gives \(R\), and \(f = R/2\).
+25. Focal Length of a Convex Lens
+	1. Place an illuminated wire gauze or object needle beyond \(F\) of a convex lens on an optical bench.
+	2. Locate the real inverted image on a screen or image needle by removing parallax and record \(u\) and \(v\) for five positions.
+	3. Plot a \(u\)–\(v\) graph (or \(\frac{1}{u}\) vs. \(\frac{1}{v}\)) to determine focal length (\(f\)).
+26. Focal Length of a Concave Lens
+	1. Form a real inverted image (\(I_{1}\)) of an object needle using a convex lens and note its position.
+2. Place the concave lens between the convex lens and \(I_{1}\), then move the image needle backward to locate the new real image (\(I_{2}\)).
+3. Measure \(u\) and \(v\) from the concave lens to \(I_{1}\) and \(I_{2}\) respectively, and calculate \(f = \frac{uv}{u-v}\).
+27. Angle of Minimum Deviation of a Glass Prism
+	1. Place a glass prism on paper, trace its outline, draw a normal, and fix two pins along an incident ray at angle \(i = 35^\circ\).
+	2. View the pins through the other refracting face, fix two emergent pins in line, and measure the angle of deviation (\(\delta \)).
+	3. Repeat for angles up to \(60^{\circ }\), plot \(\delta \) vs. \(i\), and read the minimum deviation (\(\delta _{m}\)) from the curve's trough.
+28. Refractive Index of a Glass Slab
+	1. Focus a travelling microscope on a fine ink mark on paper and record the vertical scale reading (\(R_{1}\)).
+	2. Place the glass slab over the mark, raise the microscope until the mark is sharp again, and record \(R_{2}\).
+	3. Sprinkle lycopodium powder on top of the slab, focus on the particles (\(R_{3}\)), and compute \(\mu = \frac{R_3 - R_1}{R_3 - R_2}\).
+29. Refractive Index of a Liquid
+	1. Place a concave mirror facing upward, adjust a pin vertically above it until its inverted image coincides without parallax, and measure distance \(R\).
+	2. Pour a few drops of the experimental liquid into the mirror, re-adjust the pin to remove parallax, and measure the new apparent distance \(R^{\prime }\).
+	3. Calculate the refractive index of the liquid using \(\mu = \frac{R}{R'}\).
+30. p-n Junction Diode Characteristics
+	1. Connect a p-n junction diode in forward bias with a milliammeter, voltmeter, and variable DC supply; increase voltage in \(0.1\text{ V}\) steps and record current.
+	2. Reverse the diode terminals, replace the milliammeter with a microammeter, and record reverse current for voltage steps up to breakdown.
+	3. Plot \(I\) vs. \(V\) for both quadrants to determine knee voltage and static/dynamic resistance.
+
+Chemistry (30 Experiments)
+
+1. pH of Common Solutions
+	1. Place separate drops of dilute HCl, NaOH, ethanoic acid, lemon juice, water, and sodium bicarbonate on a white tile.
+	2. Touch a fresh strip of universal pH paper to each drop.
+	3. Match the resulting color against the standard pH chart to record each solution's pH value.
+2. Reactions of Acids and Bases
+	1. Test dilute HCl and NaOH separately with blue and red litmus solutions to observe color changes.
+	2. Add zinc granules to both solutions in separate test tubes and test the evolved gas with a burning splinter (pops for \(\text{H}_{2}\)).
+	3. Add solid sodium carbonate to both; observe brisk \(\text{CO}_{2}\) effervescence with HCl (turns limewater milky) and no reaction with NaOH.
+3. Combination Reaction (Quicklime and Water)
+	1. Take a small amount of calcium oxide (quicklime) in a clean beaker.
+	2. Slowly add water while stirring with a glass rod and touch the outside of the beaker.
+	3. Observe the hissing sound, formation of slaked lime suspension, and rise in temperature (exothermic).
+4. Thermal Decomposition of Ferrous Sulphate
+	1. Heat a small quantity of green ferrous sulphate crystals (\(\text{FeSO}_4 \cdot 7\text{H}_2\text{O}\)) in a dry boiling tube over a burner.
+	2. Observe water droplets condensing near the mouth as crystals turn white, then brown (\(\text{Fe}_2\text{O}_3\)).
+	3. Cautiously waft the evolved gases to detect the pungent smell of burning sulphur (\(\text{SO}_{2}\) and \(\text{SO}_{3}\)).
+5. Displacement Reaction (Iron and Copper Sulphate)
+	1. Clean two iron nails with sandpaper and immerse one into a test tube containing blue copper sulphate solution.
+	2. Keep the second nail and a tube of copper sulphate aside as controls for 20 minutes.
+	3. Remove the immersed nail to observe a reddish-brown copper coating on the iron and fading of the blue solution to pale green.
+6. Double Displacement Reaction (Sodium Sulphate and Barium Chloride)
+	1. Take \(3\text{ mL}\) of sodium sulphate solution in a test tube and \(3\text{ mL}\) of barium chloride solution in another.
+	2. Mix the two clear solutions together and shake gently.
+	3. Observe the immediate formation of a white insoluble precipitate of barium sulphate (\(\text{BaSO}_{4}\)).
+7. Metal Reactivity Series
+	1. Place freshly cleaned strips of Al, Zn, Fe, and Cu into separate test tubes containing \(\text{Al}_2(\text{SO}_4)_3\), \(\text{ZnSO}_{4}\), \(\text{FeSO}_{4}\), and \(\text{CuSO}_{4}\) solutions.
+	2. Observe for color changes in the solutions or metal deposits on the strips after 15 minutes.
+	3. Rank the metals in decreasing order of reactivity (\(\text{Al} > \text{Zn} > \text{Fe} > \text{Cu}\)) based on displacement occurrence.
+8. Properties of Acetic Acid
+	1. Note the pungent vinegar-like odor of acetic acid and check its complete miscibility with water.
+	2. Test the aqueous solution with blue litmus paper, confirming it turns red.
+	3. Add a pinch of sodium bicarbonate to observe brisk effervescence of \(\text{CO}_{2}\) gas.
+9. Saponification (Soap Preparation)
+	1. Mix \(20\text{ mL}\) of vegetable oil (castor/cottonseed) with \(30\text{ mL}\) of \(20\%\) NaOH solution in a beaker and heat gently with constant stirring until a thick paste forms.
+	2. Add \(5\)–\(10\text{ g}\) of common salt (salting out) to precipitate the soap, then cool and filter the solid cake.
+	3. Shake small pieces of the prepared soap separately in distilled water and hard water to compare lather formation.
+10. Electrolysis of Water
+	1. Fill a plastic mug/voltameter with water acidified with a few drops of dilute \(\text{H}_2\text{SO}_4\) and invert water-filled graduated tubes over two carbon electrodes.
+	2. Connect the electrodes to a \(6\text{ V}\) battery and allow gas bubbles to collect in both tubes.
+	3. Measure gas volumes (2:1 ratio) and test with a glowing splinter (rekindles \(\text{O}_{2}\) at anode) and burning splinter (pops \(\text{H}_{2}\) at cathode).
+11. Chemical Equilibrium Shift
+	1. Mix dilute ferric chloride (\(\text{FeCl}_{3}\)) and potassium thiocyanate (\(\text{KSCN}\)) solutions to form a blood-red \([\text{Fe(SCN)}]^{2+}\) equilibrium mixture and divide into four test tubes.
+	2. Add extra \(\text{FeCl}_{3}\) to tube 2 and extra \(\text{KSCN}\) to tube 3; observe deepening of the red color (forward shift).
+	3. Add potassium chloride (\(\text{KCl}\)) to tube 4 and observe lightening of the red color (backward shift).
+12. Common Ion Effect
+	1. Prepare a saturated solution of sodium chloride in water and filter out any undissolved salt.
+	2. Pass dry hydrogen chloride (\(\text{HCl}\)) gas through the clear filtrate (or add concentrated \(\text{HCl}\)).
+	3. Observe pure white crystals of NaCl precipitating out due to increased \(\text{Cl}^{-}\) concentration.
+13. Acid-Base Titration (NaOH vs. Oxalic Acid / HCl vs. \(\text{Na}_2\text{CO}_3\))
+	1. Pipette \(10\text{ mL}\) (or \(20\text{ mL}\)) of standard oxalic acid (or \(\text{Na}_2\text{CO}_3\)) into a conical flask and add 2 drops of phenolphthalein (or methyl orange).
+	2. Fill the burette with the unknown NaOH (or HCl) solution and note the initial reading.
+	3. Titrate with swirling until a permanent pale pink (or pinkish-red) endpoint appears, repeat for concordant readings, and calculate molarity.
+14. Redox Titration (\(\text{KMnO}_{4}\) vs. Ferrous Ammonium Sulphate)
+	1. Pipette \(10\text{ mL}\) of standard FAS solution into a conical flask and add a test tube full of dilute \(\text{H}_2\text{SO}_4\).
+	2. Fill a clean burette with \(\text{KMnO}_{4}\) solution (reading the upper meniscus) and titrate at room temperature.
+	3. Stop at the first permanent pale pink tint, obtain concordant burette readings, and compute \(\text{KMnO}_{4}\) strength.
+15. Redox Titration (\(\text{KMnO}_{4}\) vs. Oxalic Acid)
+	1. Pipette \(10\text{ mL}\) of standard oxalic acid into a conical flask, add dilute \(\text{H}_2\text{SO}_4\), and heat the flask to \(60\)–\(70^{\circ }\text{C}\).
+	2. Titrate the hot solution against \(\text{KMnO}_{4}\) from the burette with constant swirling.
+	3. Record the volume at the permanent light pink endpoint, repeat for concordant values, and calculate molarity.
+16. Carbonate Radical Test (\(\text{CO}_{3}^{2-}\))
+	1. Add dilute \(\text{H}_2\text{SO}_4\) (or dilute HCl) to the dry salt in a test tube and observe brisk colorless, odorless effervescence.
+	2. Pass the evolved gas through freshly prepared limewater, confirming it turns milky (\(\text{CaCO}_{3}\)).
+	3. Confirm soluble carbonate by adding \(\text{MgSO}_{4}\) to the aqueous salt solution to obtain a white precipitate in the cold.
+17. Halide Radical Tests (\(\text{Cl}^-, \text{Br}^-, \text{I}^-\))
+	1. Warm the salt with concentrated \(\text{H}_2\text{SO}_4\) to observe pungent HCl gas (\(\text{Cl}^{-}\)), reddish-brown \(\text{Br}_{2}\) vapors (\(\text{Br}^{-}\)), or violet \(\text{I}_{2}\) vapors (\(\text{I}^{-}\)).
+	2. Acidify the aqueous salt solution with dilute \(\text{HNO}_{3}\) and add \(\text{AgNO}_{3}\) to obtain white (\(\text{AgCl}\)), pale yellow (\(\text{AgBr}\)), or yellow (\(\text{AgI}\)) precipitates.
+	3. Perform the layer test by shaking the aqueous solution with chloroform/\(\text{CCl}_{4}\) and chlorine water to observe an orange-brown (\(\text{Br}_{2}\)) or violet (\(\text{I}_{2}\)) organic layer.
+18. Nitrate Radical Test (\(\text{NO}_{3}^{-}\))
+	1. Heat the salt with concentrated \(\text{H}_2\text{SO}_4\) and copper turnings to observe dense reddish-brown \(\text{NO}_{2}\) fumes.
+	2. Mix the aqueous salt solution with an equal volume of freshly prepared ferrous sulphate (\(\text{FeSO}_{4}\)) solution.
+	3. Slowly pour concentrated \(\text{H}_2\text{SO}_4\) down the side of the inclined tube to form a distinct brown ring at the liquid junction.
+19. Sulphate Radical Test (\(\text{SO}_{4}^{2-}\))
+	1. Dissolve the salt in water (or dilute HCl) to prepare a clear original solution.
+	2. Add barium chloride (\(\text{BaCl}_{2}\)) solution to obtain a thick white precipitate of \(\text{BaSO}_{4}\).
+	3. Add concentrated HCl or \(\text{HNO}_{3}\) to the precipitate and confirm it remains completely insoluble.
+20. Ammonium Cation Test (\(\text{NH}_{4}^{+}\))
+	1. Heat the dry salt with concentrated NaOH solution to evolve pungent ammonia gas (\(\text{NH}_{3}\)).
+	2. Hold a glass rod dipped in concentrated HCl near the mouth of the tube to observe dense white fumes of \(\text{NH}_4\text{Cl}\).
+	3. Pass the gas into Nessler's reagent (or add Nessler's reagent to the salt solution) to obtain a reddish-brown precipitate.
+21. Group I, II, and III Cation Analysis (\(\text{Pb}^{2+}, \text{Cu}^{2+}, \text{Al}^{3+}, \text{Fe}^{3+}\))
+	1. Group I (\(\text{Pb}^{2+}\)): Add dilute HCl to the original solution for a white \(\text{PbCl}_{2}\) precipitate; dissolve in hot water and confirm with \(\text{KI}\) (yellow precipitate).
+	2. Group II (\(\text{Cu}^{2+}\)): Pass \(\text{H}_2\text{S}\) gas through the acidic solution for a black \(\text{CuS}\) precipitate; dissolve in \(\text{HNO}_{3}\) and add excess \(\text{NH}_4\text{OH}\) for a deep blue solution.
+	3. Group III (\(\text{Al}^{3+}, \text{Fe}^{3+}\)): Boil off \(\text{H}_2\text{S}\), add solid \(\text{NH}_4\text{Cl}\) and excess \(\text{NH}_4\text{OH}\); confirm gelatinous white \(\text{Al(OH)}_{3}\) (blue lake test) or reddish-brown \(\text{Fe(OH)}_{3}\) (blood-red color with \(\text{KSCN}\)).
+22. Group IV, V, and VI Cation Analysis (\(\text{Zn}^{2+}, \text{Ba}^{2+}, \text{Ca}^{2+}, \text{Mg}^{2+}\))
+	1. Group IV (\(\text{Zn}^{2+}\)): Pass \(\text{H}_2\text{S}\) through the Group III ammoniacal filtrate to obtain a dull white \(\text{ZnS}\) precipitate; dissolve in HCl and confirm with \(\text{K}_4[\text{Fe(CN)}_6]\) (bluish-white precipitate).
+2. Group V (\(\text{Ba}^{2+}, \text{Ca}^{2+}\)): Add \((\text{NH}_4)_2\text{CO}_3\) to the concentrated filtrate for a white precipitate; dissolve in acetic acid and confirm \(\text{Ba}^{2+}\) with \(\text{K}_2\text{CrO}_4\) (yellow) or \(\text{Ca}^{2+}\) with ammonium oxalate (white) plus apple-green/brick-red flame tests.
+3. Group VI (\(\text{Mg}^{2+}\)): Add disodium hydrogen phosphate (\(\text{Na}_2\text{HPO}_4\)) and excess \(\text{NH}_4\text{OH}\) to the Group V filtrate and scratch the tube walls for a white crystalline precipitate.
+23. Test for Unsaturation in Organic Compounds
+	1. Dissolve a few drops of the organic compound in \(\text{CCl}_{4}\) (or water) and add bromine water dropwise with shaking.
+	2. Observe immediate decolorization of the orange-brown bromine color without HBr gas evolution.
+	3. Confirm using Baeyer's test by adding dilute alkaline \(\text{KMnO}_{4}\), observing the purple color discharge to a brown precipitate.
+24. Tests for Alcoholic and Phenolic Groups
+	1. Alcohol (-OH): Add a dry piece of sodium metal to the anhydrous liquid to observe brisk \(\text{H}_{2}\) effervescence, or warm with acetic acid and conc. \(\text{H}_2\text{SO}_4\) for a fruity ester odor.
+	2. Phenol (Ar-OH): Add neutral \(\text{FeCl}_{3}\) solution to the aqueous compound to observe a characteristic violet/blue coloration.
+	3. Confirm phenol via the phthalein dye test by heating with phthalic anhydride and conc. \(\text{H}_2\text{SO}_4\), then pouring into dilute NaOH for a pink color.
+25. Tests for Aldehydic and Ketonic Groups
+	1. Add 2,4-DNP reagent to the compound; formation of a yellow-orange crystalline precipitate confirms a carbonyl group.
+	2. Tollen's Test: Warm the compound with freshly prepared ammoniacal \(\text{AgNO}_{3}\); aldehydes form a bright silver mirror while ketones do not.
+	3. Fehling's Test: Heat with equal parts Fehling's A and B; aliphatic aldehydes give a brick-red \(\text{Cu}_2\text{O}\) precipitate while ketones do not react.
+26. Test for Carboxylic Acid Group
+	1. Touch a drop of the aqueous organic compound to moist blue litmus paper, confirming it turns red.
+	2. Add a pinch of solid sodium bicarbonate (\(\text{NaHCO}_{3}\)) to the solution and observe brisk \(\text{CO}_{2}\) effervescence.
+	3. Warm the compound with ethanol and a few drops of concentrated \(\text{H}_2\text{SO}_4\) to confirm a sweet fruity ester smell.
+27. Test for Primary Amine Group
+	1. Carbylamine Test: Warm the compound with chloroform and alcoholic KOH; an offensive, foul isocyanide odor confirms a primary amine.
+	2. Azo-Dye Test (Aromatic \(1^{\circ }\) amine): Dissolve in dilute HCl, cool in ice (\(0\)–\(5^{\circ }\text{C}\)), add cold \(\text{NaNO}_{2}\), and pour into alkaline \(\beta \)-naphthol to obtain a brilliant scarlet-red dye.
+28. Rate of Reaction (Sodium Thiosulphate and HCl)
+	1. Place a conical flask containing \(50\text{ mL}\) of \(0.1\text{ M}\) \(\text{Na}_2\text{S}_2\text{O}_3\) over a white tile marked with a black cross ('X').
+	2. Add \(10\text{ mL}\) of \(1\text{ M}\) HCl, start a stopwatch immediately, swirl once, and record the exact time (\(t\)) when the 'X' disappears due to colloidal sulphur.
+	3. Repeat by varying either the concentration of \(\text{Na}_2\text{S}_2\text{O}_3\) (diluting with water) or the temperature, and plot rate (\(1/t\)) vs. concentration/temperature.
+29. Enthalpy of Neutralization
+	1. Measure \(50\text{ mL}\) of \(1\text{ M}\) HCl into a clean polythene beaker/calorimeter and record its initial temperature (\(T_{1}\)).
+	2. Measure \(50\text{ mL}\) of \(1\text{ M}\) NaOH at the same temperature (\(T_{1}\)) and quickly pour it into the acid while stirring.
+	3. Record the highest temperature reached (\(T_{2}\)) and calculate \(\Delta H_{\text{neut}}\) using total solution mass, specific heat, and water equivalent.
+30. Enthalpy of Solution
+	1. Pour \(100\text{ mL}\) of distilled water into a calorimeter and record its steady initial temperature (\(T_{1}\)).
+	2. Accurately weigh about \(5\text{ g}\) of finely powdered \(\text{KNO}_{3}\) (or \(\text{CuSO}_4 \cdot 5\text{H}_2\text{O}\)) and transfer it into the water.
+	3. Stir continuously until completely dissolved, note the minimum (or maximum) temperature (\(T_{2}\)), and calculate molar enthalpy of solution.
+
+Biology (30 Experiments)
+
+1. Study of Compound Microscope
+	1. Identify mechanical parts (base, arm, stage, coarse/fine adjustment knobs) and optical parts (eyepiece, nosepiece, low/high power objectives, condenser, mirror).
+	2. Adjust the mirror and diaphragm under low power (\(10\times\)) until a bright, uniform field of view is visible.
+	3. Place a permanent slide on the stage, focus using the coarse knob first, then sharpen under high power (\(45\times\)) using only the fine adjustment knob.
+2. Temporary Mount of Leaf Peel for Stomata
+	1. Tear a fresh leaf (e.g., Tradescantia or lily) obliquely to obtain a thin, transparent lower epidermal peel.
+	2. Stain the peel in safranin for 1–2 minutes, wash excess stain with water, and transfer onto a clean glass slide.
+	3. Add a drop of glycerine, gently lower a coverslip without air bubbles, and observe kidney-shaped guard cells and stomatal pores under the microscope.
+3. Release of \(\text{CO}_{2}\) During Respiration
+	1. Place moist germinating gram/pea seeds in a conical flask and suspend a small vial of freshly prepared KOH solution inside using a thread.
+	2. Seal the flask with a one-holed cork fitted with a bent delivery tube whose other end dips into a beaker of colored water.
+	3. Keep airtight for 2 hours and observe water rising in the tube as KOH absorbs respired \(\text{CO}_{2}\), creating a partial vacuum.
+4. Study of Bacteria, Fungi, and Plant Groups
+	1. Examine permanent slides/specimens of bacteria (cocci/bacilli), Oscillatoria, Spirogyra, Rhizopus, Agaricus, Funaria (moss), and Dryopteris (fern).
+	2. Observe distinguishing structural features such as thallus organization, hyphae, rhizoids, sporangia, and vascular tissues.
+	3. Draw labeled diagrams and record key diagnostic characters and taxonomic classification.
+5. Study of Animal Specimens
+	1. Observe preserved specimens/models of Amoeba, Hydra, Fasciola, Ascaris, Pheretima (earthworm), Periplaneta (cockroach), Pila, Asterias, Scoliodon, Rana (frog), Calotes, Columba (pigeon), and Oryctolagus (rabbit).
+	2. Note external adaptations, body symmetry, segmentation, locomotory organs, and respiratory structures.
+	3. Record phylum/class characteristics alongside neat labeled sketches.
+6. Study of Plant Tissues and Cell Diversity
+	1. Examine permanent slides of parenchyma, collenchyma, sclerenchyma, xylem, and phloem tissues.
+	2. Compare cell shapes, intercellular spaces, and cell wall thickenings (cellulose vs. lignin).
+	3. Sketch representative cells of each tissue and note their mechanical or conductive functions.
+7. Study of Animal Tissues
+	1. Observe permanent slides of squamous/cuboidal/columnar epithelium, areolar tissue, adipose tissue, hyaline cartilage, bone, blood smear, and striated/unstriated/cardiac muscles.
+	2. Identify nuclei position, matrix composition, striations, and intercalated discs under high power.
+	3. Draw labeled diagrams highlighting structural differences between tissue types.
+8. Modifications of Root
+	1. Examine specimens of tap root modifications (carrot, radish, turnip) and adventitious modifications (sweet potato, banyan prop roots, maize stilt roots, Rhizophora pneumatophores).
+	2. Identify structural changes adapted for food storage, mechanical support, or respiration.
+	3. Draw labeled sketches and note the specific function of each modification.
+9. Modifications of Stem
+	1. Inspect underground stems (potato tuber, ginger rhizome, onion bulb, colocasia corm), sub-aerial stems (runner, stolon), and aerial stems (grapevine tendrils, Bougainvillea thorns, Opuntia phylloclade).
+	2. Identify nodes, internodes, scale leaves, and axillary buds confirming stem origin.
+	3. Sketch each specimen and record its adaptive significance.
+10. Modifications of Leaf
+	1. Observe specimens of pea leaf tendrils, cactus spines, Acacia phyllode, onion fleshy scale leaves, and Nepenthes pitcher.
+	2. Trace the leaf part modified (lamina, petiole, stipules, or whole leaf) and note its function (climbing, protection, photosynthesis, storage, or insect trapping).
+	3. Draw labeled diagrams of each modification.
+11. Types of Inflorescence
+	1. Examine fresh flowering twigs showing racemose inflorescence (acropetal succession, indeterminate growth, e.g., mustard, gulmohar) and cymose inflorescence (basipetal succession, determinate growth, e.g., jasmine, Calotropis).
+	2. Trace the arrangement of older and younger flowers along the peduncle.
+	3. Sketch the floral axis and flower positions for both types.
+12. Study of Plant Families (Solanaceae, Fabaceae, Liliaceae)
+	1. Dissect a fresh flower (e.g., Datura/Solanum for Solanaceae, Pisum for Fabaceae, Allium for Liliaceae) to separate calyx/perianth, corolla, androecium, and gynoecium.
+	2. Cut a transverse section of the ovary to observe placentation and count locules.
+	3. Write the floral formula, draw the floral diagram, and sketch dissected floral whorls.
+13. Transverse Section of Monocot and Dicot Stems and Roots
+	1. Cut thin transverse sections of dicot/monocot stems (sunflower/maize) and roots (gram/maize), stain with safranin, and mount in glycerine.
+	2. Observe the arrangement of vascular bundles (ring vs. scattered in stems; radial with 2–4 vs. \(>6\) xylem bundles in roots) and pith development.
+	3. Draw labeled tissue maps contrasting monocot and dicot anatomy.
+14. Preparation of Herbarium Sheets
+	1. Collect a healthy plant twig bearing leaves and flowers, press it flat between blotting/newspaper sheets under a heavy plant press, and replace damp papers daily until dry.
+	2. Mount the dried specimen onto a standard herbarium sheet (\(41 \times 29\text{ cm}\)) using glue or narrow adhesive strips.
+	3. Attach a label at the bottom right recording botanical name, family, locality, date of collection, and collector's name.
+15. Potato Osmoscope
+	1. Peel a large potato, cut a flat base so it stands upright, and scoop out a deep central cavity.
+	2. Fill the cavity halfway with concentrated sugar solution, mark the initial level with a pin, and stand the potato in a beaker of pure water.
+	3. Observe after 2 hours that the liquid level inside the cavity rises due to endosmosis across living potato cells.
+16. Plasmolysis in Epidermal Peel
+	1. Peel a purple lower epidermis from a Rhoeo or Tradescantia leaf and mount one strip in water (control) and another in hypertonic (\(5\%\) NaCl or sucrose) solution.
+	2. Observe the hypertonic mount under the microscope after 10 minutes.
+	3. Note the shrinkage of the purple protoplast away from the rigid cell wall (plasmolysis) and reverse it by adding water (deplasmolysis).
+17. Imbibition in Seeds/Raisins
+	1. Weigh a known quantity (\(W_{1}\)) of dry raisins or gram seeds and submerge them completely in a beaker of water.
+	2. Remove the swollen raisins/seeds after 2–3 hours, gently blot surface moisture with filter paper, and reweigh (\(W_{2}\)).
+	3. Calculate the percentage of water absorbed via imbibition using \(\frac{W_2 - W_1}{W_1} \times 100\).
+18. Distribution of Stomata on Upper and Lower Leaf Surfaces
+	1. Prepare separate epidermal peels from both the upper (adaxial) and lower (abaxial) surfaces of a dicot leaf (e.g., Hibiscus or Petunia).
+	2. Stain both peels with safranin, mount in glycerine, and count the number of stomata in three different microscope fields for each surface.
+	3. Compare the average stomatal density, confirming higher abundance on the lower surface of dorsiventral leaves.
+19. Comparison of Transpiration Rates
+	1. Fix two dry blue cobalt chloride paper strips of equal size onto the upper and lower surfaces of an intact leaf using glass slides and paper clips.
+	2. Note the exact time taken for each strip to turn from blue to pink upon absorbing transpired water vapor.
+	3. Compare the times, demonstrating faster transpiration from the lower surface.
+20. Separation of Plant Pigments by Paper Chromatography
+	1. Crush green spinach leaves with acetone/petroleum ether to extract chlorophyll, filter, and apply a concentrated pigment spot \(2\text{ cm}\) above the base of a chromatography paper strip.
+	2. Suspend the dried strip in a jar containing petroleum ether–acetone (9:1) solvent so the spot stays just above the solvent level.
+	3. Remove when the solvent front nears the top and identify the separated bands (carotene, xanthophyll, chlorophyll a, chlorophyll b) by their \(R_{f}\) values.
+21. Food Tests for Carbohydrates, Proteins, and Fats
+	1. Carbohydrates: Add iodine solution to starch extract (blue-black color); boil glucose extract with Benedict's/Fehling's reagent (brick-red precipitate).
+	2. Proteins: Add NaOH and dilute \(\text{CuSO}_{4}\) (Biuret test) to egg albumin solution to obtain a violet color.
+	3. Fats: Rub groundnut/oil sample onto filter paper to observe a permanent translucent grease spot.
+22. Action of Salivary Amylase on Starch
+	1. Add \(1\text{ mL}\) of diluted saliva to \(5\text{ mL}\) of \(1\%\) starch solution in Test Tube A, and \(1\text{ mL}\) of water to \(5\text{ mL}\) of starch in Test Tube B (control) at \(37^{\circ }\text{C}\).
+	2. Every 2 minutes, transfer a drop from each tube onto a spotting tile containing dilute iodine solution.
+	3. Record the achromic point—the time when Tube A stops giving a blue-black color due to complete starch digestion into maltose.
+23. Study of Human Skeleton and Joints
+	1. Examine models/charts of the human axial skeleton (skull, vertebral column, ribs, sternum) and appendicular skeleton (pectoral/pelvic girdles, limb bones).
+	2. Identify major bones and demonstrate movement across ball-and-socket (shoulder/hip), hinge (elbow/knee), pivot (atlas-axis), and gliding joints.
+3. Sketch key bones and articulate joint structures.
+24. Pollen Germination on a Slide
+	1. Prepare a nutrient medium containing \(10\%\) sucrose, boric acid, and traces of calcium/magnesium salts in distilled water.
+	2. Dust fresh mature pollen grains (e.g., Vinca/Catharanthus, Hibiscus, or balsam) into a drop of this medium on a cavity slide.
+	3. Leave for 15–30 minutes at room temperature and observe emerging pollen tubes under low power.
+25. Pollen Tube Growth on Stigma
+	1. Excise the pistil from a pollinated flower (e.g., Datura or Hibiscus) and boil the stigma and style gently in water or dilute NaOH to soften tissues.
+	2. Stain with cotton blue (or aniline blue) for 5 minutes, wash in water, and place on a glass slide in a drop of glycerine.
+	3. Gently squash under a coverslip and trace stained pollen tubes growing down through the style toward the ovary.
+26. Transverse Section of Ovary
+	1. Cut a thin transverse section of the ovary of a fresh flower (e.g., Hibiscus, tomato, or mustard) using a sharp blade.
+	2. Mount the section in a drop of water or glycerine on a slide and examine under a dissecting/compound microscope.
+	3. Count the number of carpels/locules, observe ovule attachment, and identify the placentation type (axile, parietal, marginal, etc.).
+27. Staining of Nucleic Acids
+	1. Prepare a thin smear of buccal epithelial cells or macerated onion root tip on a clean glass slide and heat-fix gently.
+	2. Stain the smear with acetocarmine (or methyl green–pyronin) for 5–10 minutes and blot excess stain.
+	3. Mount under a coverslip and observe brightly stained nuclei (DNA) and nucleoli/cytoplasm (RNA) under high power.
+28. Mitosis in Onion Root Tip
+	1. Cut \(2\)–\(3\text{ mm}\) growing tips of onion roots, warm them gently in acetocarmine stain with a drop of \(1\text{ N}\) HCl for 3–5 minutes to soften and stain.
+	2. Place a stained tip in a drop of fresh acetocarmine on a slide, cover with a coverslip, and tap gently with a blunt pencil tip to squash cells into a single layer.
+	3. Scan under high power to identify and sketch interphase, prophase, metaphase, anaphase, and telophase stages.
+29. Pedigree Analysis and Gametogenesis/Blastula Slides
+	1. Trace trait inheritance across generations on prepared pedigree charts to identify autosomal dominant/recessive or X-linked patterns.
+	2. Examine permanent slides of mammalian testis T.S. (seminiferous tubules, Sertoli cells, spermatogenesis stages) and ovary T.S. (Graafian follicle, corpus luteum).
+	3. Observe a mammalian blastula T.S. slide to identify the outer trophoblast, inner cell mass, and blastocoel cavity.
+30. Study of Disease-Causing Organisms and Homologous/Analogous Organs
+	1. Examine permanent slides/specimens of Entamoeba histolytica, Plasmodium vivax, Ascaris lumbricoides, and Trichophyton (ringworm); note morphological features and disease symptoms.
+	2. Observe models/specimens of homologous organs (forelimbs of vertebrates, Bougainvillea thorn and Cucurbita tendril) showing divergent evolution.
+	3. Compare analogous organs (wings of insects and birds, potato and sweet potato) demonstrating convergent evolution.

@@ -14,6 +14,8 @@ import {
   MAX_ROLL_NUMBER_LEN,
   isValidRollNumber,
 } from '../services/studentCloudService';
+import { useI18n } from '../i18n/I18nContext';
+import { LanguageSelector } from './LanguageSelector';
 
 interface StudentLoginModalProps {
   onSignInWithGoogle: (overrides?: { displayName?: string; rollNumber?: string }) => Promise<void>;
@@ -24,6 +26,7 @@ export const StudentLoginModal: React.FC<StudentLoginModalProps> = ({
   onSignInWithGoogle,
   onUnlockAudio,
 }) => {
+  const { t, languageOption } = useI18n();
   const [name, setName] = useState('');
   const [rollNumber, setRollNumber] = useState('');
   const [signingIn, setSigningIn] = useState(false);
@@ -84,20 +87,25 @@ export const StudentLoginModal: React.FC<StudentLoginModalProps> = ({
         {/* Top Accent Strip */}
         <div className="h-1 w-full bg-gradient-to-r from-cyan-500 via-sky-400 to-emerald-400" />
 
-        <form onSubmit={handleGoogleSignIn} noValidate className="p-6 space-y-5">
+        <form onSubmit={handleGoogleSignIn} noValidate dir={languageOption.dir} className="p-6 space-y-5">
           {/* Header */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-display text-xl font-bold tracking-tight text-white">
-                OmniLab 3D
-              </span>
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-cyan-950/90 border border-cyan-700/70 text-cyan-300">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>90-Lab Cloud Portal</span>
-              </span>
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="font-display text-xl font-bold tracking-tight text-white whitespace-nowrap">
+                  OmniLab 3D
+                </span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-cyan-950/90 border border-cyan-700/70 text-cyan-300 whitespace-nowrap">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>{t('portalBadge')}</span>
+                </span>
+              </div>
+              <div dir="ltr" className="shrink-0">
+                <LanguageSelector variant="login" />
+              </div>
             </div>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Sign in once with your Google account to save your completed experiments, observations, viva marks, and exam records to the cloud across all devices.
+              {t('loginIntro')}
             </p>
           </div>
 
@@ -105,7 +113,7 @@ export const StudentLoginModal: React.FC<StudentLoginModalProps> = ({
           <div className="space-y-3">
             <div>
               <label className="block text-[11px] font-medium text-slate-300 mb-1">
-                Student Name <span className="text-slate-500">(optional — uses Google name if blank)</span>
+                {t('studentName')} <span className="text-slate-500">{t('optionalGoogleName')}</span>
               </label>
               <div className="relative">
                 <User className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -125,7 +133,7 @@ export const StudentLoginModal: React.FC<StudentLoginModalProps> = ({
 
             <div>
               <label className="block text-[11px] font-medium text-slate-300 mb-1">
-                School / Roll Number <span className="text-slate-500">(optional — printed on lab sheet)</span>
+                {t('schoolRoll')} <span className="text-slate-500">{t('optionalLabSheet')}</span>
               </label>
               <div className="relative">
                 <Hash className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -152,15 +160,15 @@ export const StudentLoginModal: React.FC<StudentLoginModalProps> = ({
           <div className="grid grid-cols-3 gap-2 pt-0.5">
             <div className="p-2 rounded-lg bg-slate-900/90 border border-slate-800 text-center space-y-1">
               <Sparkles className="w-3.5 h-3.5 text-cyan-400 mx-auto" />
-              <div className="text-[10px] font-medium text-slate-300">No OTP Needed</div>
+              <div className="text-[10px] font-medium text-slate-300">{t('noOtpNeeded')}</div>
             </div>
             <div className="p-2 rounded-lg bg-slate-900/90 border border-slate-800 text-center space-y-1">
               <Cloud className="w-3.5 h-3.5 text-emerald-400 mx-auto" />
-              <div className="text-[10px] font-medium text-slate-300">Cloud Auto-Save</div>
+              <div className="text-[10px] font-medium text-slate-300">{t('cloudAutoSave')}</div>
             </div>
             <div className="p-2 rounded-lg bg-slate-900/90 border border-slate-800 text-center space-y-1">
               <Printer className="w-3.5 h-3.5 text-sky-400 mx-auto" />
-              <div className="text-[10px] font-medium text-slate-300">Verified Records</div>
+              <div className="text-[10px] font-medium text-slate-300">{t('verifiedRecords')}</div>
             </div>
           </div>
 
@@ -178,7 +186,7 @@ export const StudentLoginModal: React.FC<StudentLoginModalProps> = ({
             {signingIn ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin text-cyan-600" />
-                <span>Connecting to Google...</span>
+                <span>{t('connectingGoogle')}</span>
               </>
             ) : (
               <>
@@ -200,7 +208,7 @@ export const StudentLoginModal: React.FC<StudentLoginModalProps> = ({
                     d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4.01 3.11C6.24 6.88 8.88 4.77 12 4.77Z"
                   />
                 </svg>
-                <span>Continue with Google</span>
+                <span>{t('continueGoogle')}</span>
               </>
             )}
           </button>

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as d3 from 'd3';
 import { Award, BarChart3, ShieldAlert, Sparkles, X } from 'lucide-react';
 import { Discipline, ExperimentConfig, RigType, UserExperimentRecord } from '../types/lab';
+import { useI18n, useTranslatedTexts } from '../i18n/I18nContext';
 
 interface LabPerformanceDashboardProps {
   open: boolean;
@@ -37,6 +38,10 @@ export const LabPerformanceDashboard: React.FC<LabPerformanceDashboardProps> = (
   userRecord,
   studentName,
 }) => {
+  const { t, td, languageOption } = useI18n();
+  const tr = useTranslatedTexts(
+    useMemo(() => RIG_CATEGORIES.map((c) => c.label), [])
+  );
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [filterDisc, setFilterDisc] = useState<'All' | Discipline>('All');
   const [hoveredAxis, setHoveredAxis] = useState<RadarAxisStat | null>(null);
@@ -169,7 +174,7 @@ export const LabPerformanceDashboard: React.FC<LabPerformanceDashboardProps> = (
         .attr('fill', highlighted ? '#e2e8f0' : '#475569')
         .attr('font-size', '11px')
         .attr('font-weight', highlighted ? '600' : '400')
-        .text(stat.label);
+        .text(tr(stat.label));
     });
 
     // Radar polygon via d3.lineRadial
@@ -219,12 +224,12 @@ export const LabPerformanceDashboard: React.FC<LabPerformanceDashboardProps> = (
         .on('mouseenter', () => setHoveredAxis(stat))
         .on('mouseleave', () => setHoveredAxis(null));
     });
-  }, [open, axisStats, filterDisc]);
+  }, [open, axisStats, filterDisc, tr]);
 
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 no-print">
+    <div dir={languageOption.dir} className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 no-print">
       <div className="w-full max-w-4xl max-h-[88vh] bg-[#0d1424] border border-slate-700 rounded-xl flex flex-col overflow-hidden shadow-2xl">
         {/* Header */}
         <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-4">
@@ -232,10 +237,10 @@ export const LabPerformanceDashboard: React.FC<LabPerformanceDashboardProps> = (
             <BarChart3 className="w-5 h-5 text-cyan-400" />
             <div>
               <h2 className="font-display text-lg font-semibold text-slate-100">
-                Lab Performance Dashboard
+                {t('dashboardTitle')}
               </h2>
               <p className="text-xs text-slate-400">
-                {studentName} · D3 Polar Radar Proficiency Across Physics, Chemistry & Biology
+                {studentName} · {t('dashboardSubtitle')}
               </p>
             </div>
           </div>
@@ -254,7 +259,7 @@ export const LabPerformanceDashboard: React.FC<LabPerformanceDashboardProps> = (
           <div className="lg:col-span-7 bg-slate-950/75 border border-slate-800 rounded-xl p-4 flex flex-col items-center">
             <div className="w-full flex flex-wrap items-center justify-between gap-2 mb-2">
               <span className="text-xs font-semibold text-slate-200">
-                Proficiency Radar (D3 Polar)
+                {t('proficiencyRadar')}
               </span>
               <div className="flex items-center gap-1 bg-slate-900 p-1 rounded-md border border-slate-800">
                 {(['All', 'Physics', 'Chemistry', 'Biology'] as const).map((d) => (
@@ -268,7 +273,7 @@ export const LabPerformanceDashboard: React.FC<LabPerformanceDashboardProps> = (
                         : 'text-slate-400 hover:text-slate-100'
                     }`}
                   >
-                    {d}
+                    {td(d)}
                   </button>
                 ))}
               </div>
@@ -280,15 +285,15 @@ export const LabPerformanceDashboard: React.FC<LabPerformanceDashboardProps> = (
               {hoveredAxis ? (
                 <>
                   <span className="text-cyan-300 font-medium">
-                    {hoveredAxis.label} ({hoveredAxis.discipline})
+                    {tr(hoveredAxis.label)} ({td(hoveredAxis.discipline)})
                   </span>
-                  <span className="font-mono-tabular text-slate-200">
-                    {hoveredAxis.completed}/{hoveredAxis.total} Labs · {hoveredAxis.pct}% Proficiency · Viva {hoveredAxis.avgViva}/5
+                  <span dir="ltr" className="font-mono-tabular text-slate-200">
+                    {hoveredAxis.completed}/{hoveredAxis.total} · {hoveredAxis.pct}% · {t('viva')} {hoveredAxis.avgViva}/5
                   </span>
                 </>
               ) : (
                 <span className="text-slate-400">
-                  Hover any radar node to inspect category mastery & viva average.
+                  {t('hoverRadarHint')}
                 </span>
               )}
             </div>
@@ -300,9 +305,9 @@ export const LabPerformanceDashboard: React.FC<LabPerformanceDashboardProps> = (
               <div className="p-3.5 rounded-lg bg-slate-900/80 border border-slate-800">
                 <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
                   <Award className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>Verified Labs</span>
+                  <span>{t('verifiedLabs')}</span>
                 </div>
-                <div className="font-mono-tabular text-2xl font-bold text-white mt-1">
+                <div dir="ltr" className="font-mono-tabular text-2xl font-bold text-white mt-1">
                   {userRecord.completedIds.length}
                   <span className="text-xs font-normal text-slate-400"> / 90</span>
                 </div>
@@ -311,9 +316,9 @@ export const LabPerformanceDashboard: React.FC<LabPerformanceDashboardProps> = (
               <div className="p-3.5 rounded-lg bg-slate-900/80 border border-slate-800">
                 <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
                   <ShieldAlert className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Avg Lab Safety</span>
+                  <span>{t('avgLabSafety')}</span>
                 </div>
-                <div className="font-mono-tabular text-2xl font-bold text-emerald-300 mt-1">
+                <div dir="ltr" className="font-mono-tabular text-2xl font-bold text-emerald-300 mt-1">
                   {disciplineCounts.avgSafety}%
                 </div>
               </div>
@@ -321,9 +326,9 @@ export const LabPerformanceDashboard: React.FC<LabPerformanceDashboardProps> = (
               <div className="p-3.5 rounded-lg bg-slate-900/80 border border-slate-800">
                 <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
                   <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Exam Mode Avg</span>
+                  <span>{t('examModeAvg')}</span>
                 </div>
-                <div className="font-mono-tabular text-2xl font-bold text-amber-300 mt-1">
+                <div dir="ltr" className="font-mono-tabular text-2xl font-bold text-amber-300 mt-1">
                   {disciplineCounts.avgExam !== null ? disciplineCounts.avgExam.toFixed(1) : '—'}
                   <span className="text-xs font-normal text-slate-400"> / 30</span>
                 </div>
@@ -332,9 +337,9 @@ export const LabPerformanceDashboard: React.FC<LabPerformanceDashboardProps> = (
               <div className="p-3.5 rounded-lg bg-slate-900/80 border border-slate-800">
                 <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
                   <Award className="w-3.5 h-3.5 text-sky-400" />
-                  <span>Viva Avg</span>
+                  <span>{t('vivaAvg')}</span>
                 </div>
-                <div className="font-mono-tabular text-2xl font-bold text-sky-300 mt-1">
+                <div dir="ltr" className="font-mono-tabular text-2xl font-bold text-sky-300 mt-1">
                   {disciplineCounts.avgViva !== null ? disciplineCounts.avgViva : '—'}
                   <span className="text-xs font-normal text-slate-400"> / 5</span>
                 </div>
@@ -343,7 +348,7 @@ export const LabPerformanceDashboard: React.FC<LabPerformanceDashboardProps> = (
 
             {/* Subject Progress Bars */}
             <div className="p-4 rounded-lg bg-slate-900/80 border border-slate-800 space-y-3">
-              <div className="text-xs font-semibold text-slate-200">Subject Completion</div>
+              <div className="text-xs font-semibold text-slate-200">{t('subjectCompletion')}</div>
               {(
                 [
                   { name: 'Physics', count: disciplineCounts.Physics, bar: 'bg-cyan-500', text: 'text-cyan-300' },
@@ -353,8 +358,8 @@ export const LabPerformanceDashboard: React.FC<LabPerformanceDashboardProps> = (
               ).map((sub) => (
                 <div key={sub.name} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className={sub.text}>{sub.name}</span>
-                    <span className="font-mono-tabular text-slate-300">{sub.count} / 30</span>
+                    <span className={sub.text}>{td(sub.name)}</span>
+                    <span dir="ltr" className="font-mono-tabular text-slate-300">{sub.count} / 30</span>
                   </div>
                   <div className="h-2 rounded-full bg-slate-950 overflow-hidden border border-slate-800">
                     <div
@@ -368,11 +373,11 @@ export const LabPerformanceDashboard: React.FC<LabPerformanceDashboardProps> = (
 
             {/* Category Table */}
             <div className="p-3.5 rounded-lg bg-slate-900/80 border border-slate-800 space-y-1.5">
-              <div className="text-xs font-semibold text-slate-200 mb-1">Category Proficiency</div>
+              <div className="text-xs font-semibold text-slate-200 mb-1">{t('categoryProficiency')}</div>
               {axisStats.map((a) => (
                 <div key={a.key} className="flex items-center justify-between text-[11px]">
-                  <span className="text-slate-300">{a.label}</span>
-                  <span className="font-mono-tabular text-cyan-300">
+                  <span className="text-slate-300">{tr(a.label)}</span>
+                  <span dir="ltr" className="font-mono-tabular text-cyan-300">
                     {a.completed}/{a.total} ({a.pct}%)
                   </span>
                 </div>

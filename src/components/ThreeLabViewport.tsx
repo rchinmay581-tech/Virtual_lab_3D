@@ -20,6 +20,7 @@ import { createThermalElectricalRig } from '../three/rigs/ThermalElectricalRig';
 import { createWetChemistryRig } from '../three/rigs/WetChemistryRig';
 import { CameraPreset, ExperimentConfig, LabMode, RigState } from '../types/lab';
 import { evaluateLiveEquation } from '../utils/liveEquationEngine';
+import { useI18n, useTranslatedText } from '../i18n/I18nContext';
 
 export interface ThreeLabViewportHandle {
   toggleVR: () => Promise<void>;
@@ -59,8 +60,10 @@ export const ThreeLabViewport = forwardRef<ThreeLabViewportHandle, ThreeLabViewp
   onXrSupportChange,
   onXrActiveChange,
 }, ref) => {
+  const { t } = useI18n();
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [hoverHint, setHoverHint] = useState<string | null>(null);
+  const translatedHoverHint = useTranslatedText(hoverHint ?? '');
   const [contextLost, setContextLost] = useState(false);
   const [xrActive, setXrActive] = useState(false);
   const [xrError, setXrError] = useState<string | null>(null);
@@ -722,13 +725,13 @@ export const ThreeLabViewport = forwardRef<ThreeLabViewportHandle, ThreeLabViewp
       {/* Raycaster hover tooltip */}
       {hoverHint && !xrActive && (
         <div className="pointer-events-none fixed bottom-24 left-1/2 -translate-x-1/2 z-20 px-3 py-1.5 rounded-md bg-slate-950/92 border border-cyan-500/40 text-xs font-medium text-cyan-200 whitespace-nowrap">
-          {hoverHint}
+          {translatedHoverHint}
         </div>
       )}
 
       {contextLost && (
         <div className="absolute inset-0 z-30 flex items-center justify-center bg-slate-950/95 text-slate-200 text-sm">
-          WebGL rendering context paused. Restoring 3D laboratory bench...
+          {t('webglPaused')}
         </div>
       )}
     </div>

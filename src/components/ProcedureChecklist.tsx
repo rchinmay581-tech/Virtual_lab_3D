@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { AlertTriangle, Check, ChevronDown, ChevronUp, EyeOff, Lock, ShieldCheck } from 'lucide-react';
 import { ExamScoreBreakdown, ExperimentConfig, LabMode, SafetyAlert } from '../types/lab';
+import { useI18n, useTranslatedTexts } from '../i18n/I18nContext';
 
 interface ProcedureChecklistProps {
   experiment: ExperimentConfig;
@@ -27,32 +28,49 @@ export const ProcedureChecklist: React.FC<ProcedureChecklistProps> = ({
   examScore,
   onDismissSafety,
 }) => {
+  const { t, td, languageOption } = useI18n();
   const [collapsed, setCollapsed] = useState(false);
 
+  const dynamicStrings = useMemo(() => {
+    const list = [
+      experiment.shortTitle,
+      ...experiment.steps.flatMap((s) => [s.instruction, s.hint]),
+    ];
+    if (safetyAlert?.message) list.push(safetyAlert.message);
+    return list;
+  }, [experiment.shortTitle, experiment.steps, safetyAlert?.message]);
+
+  const tr = useTranslatedTexts(dynamicStrings);
   const completedCount = stepUnlocked.filter(Boolean).length;
 
   return (
     <aside className="no-print fixed top-18 left-4 z-20 w-[312px] max-w-[calc(100vw-2rem)] flex flex-col gap-2 pointer-events-auto">
       {/* Safety Alert Banner */}
       {safetyAlert && (
-        <div className="bg-rose-950/95 border border-rose-500/80 rounded-lg p-3 shadow-lg flex items-start gap-2.5">
+        <div
+          dir={languageOption.dir}
+          className="bg-rose-950/95 border border-rose-500/80 rounded-lg p-3 shadow-lg flex items-start gap-2.5"
+        >
           <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
           <div className="flex-1 min-w-0">
-            <div className="text-xs font-semibold text-rose-200">Lab Safety & Procedure Alert (−10%)</div>
-            <p className="text-xs text-rose-100/90 mt-0.5 leading-snug">{safetyAlert.message}</p>
+            <div className="text-xs font-semibold text-rose-200">{t('safetyAlertTitle')}</div>
+            <p className="text-xs text-rose-100/90 mt-0.5 leading-snug">{tr(safetyAlert.message)}</p>
           </div>
           <button
             type="button"
             onClick={onDismissSafety}
             className="text-[11px] text-rose-300 hover:text-white underline shrink-0 cursor-pointer"
           >
-            Dismiss
+            {t('dismiss')}
           </button>
         </div>
       )}
 
       {/* Procedure Checklist Panel (no backdrop-filter over WebGL) */}
-      <div className="bg-[#0d1424]/92 border border-slate-700/75 rounded-lg overflow-hidden shadow-xl">
+      <div
+        dir={languageOption.dir}
+        className="bg-[#0d1424]/92 border border-slate-700/75 rounded-lg overflow-hidden shadow-xl"
+      >
         <button
           type="button"
           onClick={() => setCollapsed((c) => !c)}
@@ -60,10 +78,10 @@ export const ProcedureChecklist: React.FC<ProcedureChecklistProps> = ({
         >
           <div className="min-w-0">
             <div className="text-[11px] text-cyan-400 font-medium">
-              {experiment.discipline} · Exp {String(experiment.number).padStart(2, '0')} · {completedCount}/{experiment.steps.length} Steps
+              {td(experiment.discipline)} · {t('expLabel')} {String(experiment.number).padStart(2, '0')} · {completedCount}/{experiment.steps.length} {t('stepsLabel')}
             </div>
             <div className="text-xs font-semibold text-slate-100 truncate">
-              {experiment.shortTitle}
+              {tr(experiment.shortTitle)}
             </div>
           </div>
           {collapsed ? (
@@ -79,14 +97,14 @@ export const ProcedureChecklist: React.FC<ProcedureChecklistProps> = ({
             <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-slate-900/90 border border-slate-800 text-[11px]">
               <span className="flex items-center gap-1 text-slate-300">
                 <ShieldCheck className={`w-3.5 h-3.5 ${safetyScore >= 90 ? 'text-emerald-400' : 'text-amber-400'}`} />
-                <span>Safety: <strong className="font-mono-tabular">{safetyScore}%</strong></span>
+                <span>{t('safetyLabel')}: <strong className="font-mono-tabular">{safetyScore}%</strong></span>
               </span>
               {labMode === 'exam' ? (
                 <span className="font-mono-tabular font-semibold text-rose-300">
-                  Exam: {examScore.totalMarks} / 30
+                  {t('exam')}: {examScore.totalMarks} / 30
                 </span>
               ) : (
-                <span className="text-emerald-300 font-medium">Practice Hints ON</span>
+                <span className="text-emerald-300 font-medium">{t('practiceHintsOn')}</span>
               )}
             </div>
 
@@ -94,12 +112,12 @@ export const ProcedureChecklist: React.FC<ProcedureChecklistProps> = ({
               {labMode === 'exam' ? (
                 <>
                   <EyeOff className="w-3 h-3 text-rose-400 shrink-0" />
-                  <span>Exam Mode: Hints & target values hidden</span>
+                  <span>{t('examModeHintsHidden')}</span>
                 </>
               ) : (
                 <>
                   <Lock className="w-3 h-3 text-slate-500 shrink-0" />
-                  <span>Perform each step on the 3D apparatus to earn [✔]</span>
+                  <span>{t('performStepsHint')}</span>
                 </>
               )}
             </div>
@@ -138,11 +156,11 @@ export const ProcedureChecklist: React.FC<ProcedureChecklistProps> = ({
                         <span className="font-mono-tabular text-slate-400 mr-1">
                           {idx + 1}.
                         </span>
-                        {step.instruction}
+                        {tr(step.instruction)}
                       </p>
                       {labMode === 'practice' && !done && (
                         <p className="text-[11px] text-cyan-300/80 mt-1 leading-snug">
-                          {step.hint}
+                          {tr(step.hint)}
                         </p>
                       )}
                     </div>

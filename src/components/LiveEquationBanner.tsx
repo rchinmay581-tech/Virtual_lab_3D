@@ -3,6 +3,7 @@ import { Atom, CheckCircle2, ChevronDown, ChevronUp, Dna, FlaskConical, Sparkles
 import { AnimatePresence, motion } from 'motion/react';
 import { ExperimentConfig, LabMode, RigState } from '../types/lab';
 import { evaluateLiveEquation } from '../utils/liveEquationEngine';
+import { useTranslatedTexts } from '../i18n/I18nContext';
 
 interface LiveEquationBannerProps {
   experiment: ExperimentConfig;
@@ -21,6 +22,7 @@ export const LiveEquationBanner: React.FC<LiveEquationBannerProps> = ({
     () => evaluateLiveEquation(experiment, rigState, labMode),
     [experiment, rigState, labMode]
   );
+  const tr = useTranslatedTexts([eq.badge, eq.phenomenon]);
 
   const DisciplineIcon =
     experiment.discipline === 'Chemistry'
@@ -94,10 +96,10 @@ export const LiveEquationBanner: React.FC<LiveEquationBannerProps> = ({
                   }}
                 >
                   {isFormed && <CheckCircle2 className="w-3 h-3 text-emerald-400" />}
-                  {eq.badge}
+                  {tr(eq.badge)}
                 </span>
 
-                <span className="font-mono-tabular text-xs sm:text-[13px] font-semibold text-white truncate">
+                <span dir="ltr" className="font-mono-tabular text-xs sm:text-[13px] font-semibold text-white truncate">
                   {eq.equation}
                 </span>
               </motion.div>
@@ -107,7 +109,7 @@ export const LiveEquationBanner: React.FC<LiveEquationBannerProps> = ({
           <button
             type="button"
             onClick={() => setMinimized((m) => !m)}
-            title={minimized ? 'Show reaction details' : 'Minimize details'}
+            title={minimized ? 'Show details' : 'Minimize'}
             className="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800/80 shrink-0 cursor-pointer"
           >
             {minimized ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -123,9 +125,9 @@ export const LiveEquationBanner: React.FC<LiveEquationBannerProps> = ({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               className="relative mt-1 pl-8 text-[11px] text-slate-300 leading-snug truncate"
-              title={eq.phenomenon}
+              title={tr(eq.phenomenon)}
             >
-              {eq.phenomenon}
+              {tr(eq.phenomenon)}
             </motion.p>
           </AnimatePresence>
         )}

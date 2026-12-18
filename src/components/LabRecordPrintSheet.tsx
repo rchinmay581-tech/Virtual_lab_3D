@@ -5,6 +5,7 @@ import {
   LabMode,
   StudentAccount,
 } from '../types/lab';
+import { useI18n, useTranslatedTexts } from '../i18n/I18nContext';
 
 interface LabRecordPrintSheetProps {
   student: StudentAccount | null;
@@ -31,10 +32,18 @@ export const LabRecordPrintSheet: React.FC<LabRecordPrintSheetProps> = ({
   examBreakdown,
   graphSnapshotUrl,
 }) => {
+  const { t, td, languageOption } = useI18n();
+  const tr = useTranslatedTexts([
+    experiment.title,
+    experiment.summary,
+    experiment.resultLabel,
+    ...experiment.steps.map((s) => s.instruction),
+    ...experiment.observationFields.map((f) => f.label),
+  ]);
   const nowStr = new Date().toLocaleString();
 
   return (
-    <div className="hidden print-only-sheet p-6 text-slate-900 bg-white font-sans">
+    <div dir={languageOption.dir} className="hidden print-only-sheet p-6 text-slate-900 bg-white font-sans">
       {/* Header Banner */}
       <div className="border-b-2 border-slate-800 pb-4 mb-5 flex items-start justify-between gap-4">
         <div>
@@ -42,16 +51,16 @@ export const LabRecordPrintSheet: React.FC<LabRecordPrintSheetProps> = ({
             OmniLab 3D · Practical Examination & Lab Journal
           </div>
           <h1 className="text-2xl font-bold text-slate-900 mt-1">
-            {experiment.discipline} Practical Record Sheet
+            {td(experiment.discipline)} · {t('expLabel')} #{String(experiment.number).padStart(2, '0')}
           </h1>
           <div className="text-sm font-medium text-slate-700 mt-0.5">
-            Experiment #{String(experiment.number).padStart(2, '0')}: {experiment.title}
+            {tr(experiment.title)}
           </div>
         </div>
 
         <div className="text-right space-y-1">
           <span className="inline-block px-3 py-1 rounded border-2 border-slate-800 text-xs font-bold uppercase tracking-wide">
-            {labMode === 'exam' ? 'Exam Mode (30 Marks)' : 'Practice Mode'}
+            {labMode === 'exam' ? t('exam') : t('practice')}
           </span>
           <div className="text-xs text-slate-600">{nowStr}</div>
         </div>
@@ -83,7 +92,7 @@ export const LabRecordPrintSheet: React.FC<LabRecordPrintSheetProps> = ({
       {/* Aim */}
       <div className="mb-4">
         <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Aim</h2>
-        <p className="text-sm text-slate-800">{experiment.summary}</p>
+        <p className="text-sm text-slate-800">{tr(experiment.summary)}</p>
       </div>
 
       {/* Procedure Steps */}
@@ -103,7 +112,7 @@ export const LabRecordPrintSheet: React.FC<LabRecordPrintSheetProps> = ({
             {experiment.steps.map((s, idx) => (
               <tr key={s.id}>
                 <td className="border border-slate-300 px-2.5 py-1.5 font-mono">{idx + 1}</td>
-                <td className="border border-slate-300 px-2.5 py-1.5">{s.instruction}</td>
+                <td className="border border-slate-300 px-2.5 py-1.5">{tr(s.instruction)}</td>
                 <td className="border border-slate-300 px-2.5 py-1.5 font-mono text-emerald-700">
                   {stepTimestamps[idx] ? `[✔] ${stepTimestamps[idx]}` : 'Pending'}
                 </td>
@@ -129,14 +138,14 @@ export const LabRecordPrintSheet: React.FC<LabRecordPrintSheetProps> = ({
             <tbody>
               {experiment.observationFields.map((f) => (
                 <tr key={f.key}>
-                  <td className="border border-slate-300 px-2.5 py-1.5">{f.label}</td>
+                  <td className="border border-slate-300 px-2.5 py-1.5">{tr(f.label)}</td>
                   <td className="border border-slate-300 px-2.5 py-1.5 text-right font-mono">
                     {observations[f.key] || '—'} {f.unit}
                   </td>
                 </tr>
               ))}
               <tr className="bg-slate-50 font-semibold">
-                <td className="border border-slate-300 px-2.5 py-1.5">{experiment.resultLabel}</td>
+                <td className="border border-slate-300 px-2.5 py-1.5">{tr(experiment.resultLabel)}</td>
                 <td className="border border-slate-300 px-2.5 py-1.5 text-right font-mono">
                   {verifiedResult || '—'} {experiment.resultUnit}
                 </td>

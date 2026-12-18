@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Check, Search, X } from 'lucide-react';
 import { Discipline, ExperimentConfig } from '../types/lab';
 import { DisciplineFilter } from './TopNavHeader';
+import { useI18n, useTranslatedTexts } from '../i18n/I18nContext';
 
 interface ExperimentCatalogModalProps {
   open: boolean;
@@ -45,30 +46,50 @@ export const ExperimentCatalogModal: React.FC<ExperimentCatalogModalProps> = ({
   onSearchChange,
   onSelectExperiment,
 }) => {
-  if (!open) return null;
+  const { t, td, getTranslated, languageOption } = useI18n();
 
   const q = searchQuery.trim().toLowerCase();
-  const filtered = experiments.filter((exp) => {
-    const matchDisc = activeDiscipline === 'All' || exp.discipline === activeDiscipline;
-    const matchQ =
-      !q ||
-      exp.title.toLowerCase().includes(q) ||
-      exp.summary.toLowerCase().includes(q) ||
-      String(exp.number).includes(q);
-    return matchDisc && matchQ;
-  });
+  const filtered = useMemo(
+    () =>
+      experiments.filter((exp) => {
+        const matchDisc = activeDiscipline === 'All' || exp.discipline === activeDiscipline;
+        const trTitle = getTranslated(exp.title).toLowerCase();
+        const trSummary = getTranslated(exp.summary).toLowerCase();
+        const matchQ =
+          !q ||
+          exp.title.toLowerCase().includes(q) ||
+          exp.summary.toLowerCase().includes(q) ||
+          trTitle.includes(q) ||
+          trSummary.includes(q) ||
+          String(exp.number).includes(q);
+        return matchDisc && matchQ;
+      }),
+    [experiments, activeDiscipline, q, getTranslated]
+  );
+
+  // Translate currently visible catalog items (titles, summaries, and rig labels)
+  const visibleStrings = useMemo(() => {
+    if (!open) return [];
+    const rigNames = Object.values(RIG_LABELS);
+    const items = filtered.slice(0, 36).flatMap((exp) => [exp.title, exp.summary]);
+    return [...rigNames, ...items];
+  }, [open, filtered]);
+
+  const tr = useTranslatedTexts(visibleStrings);
+
+  if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+    <div dir={languageOption.dir} className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
       <div className="w-full max-w-5xl max-h-[86vh] bg-[#0d1424] border border-slate-700 rounded-xl flex flex-col overflow-hidden shadow-2xl">
         {/* Header */}
         <div className="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="font-display text-lg font-semibold text-slate-100">
-              Laboratory Experiment Directory
+              {t('labDirectory')}
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              Select any of the 90 Physics, Chemistry, and Biology 3D simulations · {completedIds.length} completed
+              {t('directorySubtitle')} · {completedIds.length} {t('completed')}
             </p>
           </div>
 
@@ -95,7 +116,7 @@ export const ExperimentCatalogModal: React.FC<ExperimentCatalogModalProps> = ({
                     : 'text-slate-400 hover:text-slate-100'
                 }`}
               >
-                {d === 'All' ? 'All (90)' : `${d} (30)`}
+                {d === 'All' ? `${td('All')} (90)` : `${td(d)} (30)`}
               </button>
             ))}
           </div>
@@ -106,7 +127,7 @@ export const ExperimentCatalogModal: React.FC<ExperimentCatalogModalProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Filter by name, apparatus, or #"
+              placeholder={t('filterPlaceholder')}
               className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-950 border border-slate-800 rounded-md text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500"
             />
           </div>
@@ -134,30 +155,30 @@ export const ExperimentCatalogModal: React.FC<ExperimentCatalogModalProps> = ({
                 <div>
                   <div className="flex items-center justify-between gap-2 text-[11px] mb-1">
                     <span className={`font-medium ${DISC_ACCENT[exp.discipline]}`}>
-                      {exp.discipline} · Exp {String(exp.number).padStart(2, '0')}
+                      {td(exp.discipline)} · {t('expLabel')} {String(exp.number).padStart(2, '0')}
                     </span>
                     {isDone && (
                       <span className="flex items-center gap-1 text-emerald-400 font-medium">
                         <Check className="w-3 h-3" />
-                        <span>Verified</span>
+                        <span>{t('verified')}</span>
                       </span>
                     )}
                   </div>
                   <h3 className="text-sm font-semibold text-slate-100 leading-snug">
-                    {exp.title}
+                    {tr(exp.title)}
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1 line-clamp-2">{exp.summary}</p>
+                  <p className="text-xs text-slate-400 mt-1 line-clamp-2">{tr(exp.summary)}</p>
                 </div>
 
                 <div className="text-[11px] text-slate-500 pt-1.5 border-t border-slate-800/80">
-                  {RIG_LABELS[exp.rigType]}
+                  {tr(RIG_LABELS[exp.rigType])}
                 </div>
               </button>
             );
           })}
           {filtered.length === 0 && (
             <div className="col-span-full py-12 text-center text-sm text-slate-400">
-              No experiments match "{searchQuery}". Clear search to browse all 90 experiments.
+              {t('noExpMatch')}
             </div>
           )}
         </div>

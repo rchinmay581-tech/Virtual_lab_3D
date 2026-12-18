@@ -34,6 +34,7 @@ import {
   extractGraphPoint,
   generateExamUnknownFactor,
 } from './utils/examAndGraphEngine';
+import { useI18n } from './i18n/I18nContext';
 
 const CLOUD_CACHE_PREFIX = 'omnilab_cloud_cache_v1::';
 const EXAM_DURATION_SEC = 15 * 60;
@@ -92,6 +93,7 @@ function saveCachedUserRecord(uid: string, record: UserExperimentRecord): void {
 }
 
 export default function App() {
+  const { t } = useI18n();
   const [authReady, setAuthReady] = useState(false);
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [student, setStudent] = useState<StudentAccount | null>(null);
@@ -763,7 +765,7 @@ export default function App() {
           {!authReady && (
             <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/60">
               <div className="px-5 py-3.5 rounded-xl bg-[#0b1120]/95 border border-slate-700 text-xs font-medium text-slate-200 shadow-2xl">
-                Restoring student cloud session...
+                {t('restoringSession')}
               </div>
             </div>
           )}

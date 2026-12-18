@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2, GraduationCap, Lock, RotateCcw, XCircle } fro
 import { labAudio } from '../audio/LabAudioEngine';
 import { getVivaQuestionsForExperiment } from '../data/vivaQuestions';
 import { ExperimentConfig } from '../types/lab';
+import { useI18n, useTranslatedTexts } from '../i18n/I18nContext';
 
 interface VivaQuizTabProps {
   experiment: ExperimentConfig;
@@ -17,7 +18,13 @@ export const VivaQuizTab: React.FC<VivaQuizTabProps> = ({
   savedScore,
   onScoreChange,
 }) => {
+  const { t } = useI18n();
   const questions = useMemo(() => getVivaQuestionsForExperiment(experiment), [experiment]);
+  const vivaStrings = useMemo(
+    () => questions.flatMap((q) => [q.question, ...q.options, q.explanation]),
+    [questions]
+  );
+  const tr = useTranslatedTexts(vivaStrings);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [currentIdx, setCurrentIdx] = useState(0);
   const [completedSummary, setCompletedSummary] = useState(false);
@@ -54,9 +61,9 @@ export const VivaQuizTab: React.FC<VivaQuizTabProps> = ({
     return (
       <div className="p-4 rounded-lg bg-slate-900/90 border border-slate-800 text-center space-y-2">
         <Lock className="w-6 h-6 text-amber-400 mx-auto" />
-        <div className="text-xs font-semibold text-slate-200">Viva-Voce Locked</div>
+        <div className="text-xs font-semibold text-slate-200">{t('vivaLocked')}</div>
         <p className="text-[11px] text-slate-400 leading-relaxed">
-          Complete all 3D procedure steps ([✔]) first to unlock your 5 tailored Viva-Voce questions.
+          {t('vivaLockedDesc')}
         </p>
       </div>
     );
@@ -68,7 +75,7 @@ export const VivaQuizTab: React.FC<VivaQuizTabProps> = ({
       <div className="p-3.5 rounded-lg bg-slate-900/85 border border-slate-700 space-y-3 text-center">
         <GraduationCap className="w-7 h-7 text-emerald-400 mx-auto" />
         <div>
-          <div className="text-xs text-slate-400">Viva-Voce Completed</div>
+          <div className="text-xs text-slate-400">{t('vivaCompleted')}</div>
           <div className="font-mono-tabular text-2xl font-bold text-white mt-0.5">
             {correctCount} / {questions.length}
             <span className="text-xs font-normal text-emerald-300 ml-1.5">({pct}%)</span>
@@ -83,7 +90,7 @@ export const VivaQuizTab: React.FC<VivaQuizTabProps> = ({
             }}
             className="flex-1 py-1.5 px-2.5 text-[11px] font-medium rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer"
           >
-            Review Answers
+            {t('reviewAnswers')}
           </button>
           <button
             type="button"
@@ -96,7 +103,7 @@ export const VivaQuizTab: React.FC<VivaQuizTabProps> = ({
             className="flex items-center justify-center gap-1 py-1.5 px-2.5 text-[11px] font-medium rounded bg-cyan-600 hover:bg-cyan-500 text-white cursor-pointer"
           >
             <RotateCcw className="w-3 h-3" />
-            <span>Retake</span>
+            <span>{t('retake')}</span>
           </button>
         </div>
       </div>
@@ -156,7 +163,7 @@ export const VivaQuizTab: React.FC<VivaQuizTabProps> = ({
       <div className="p-2.5 rounded-lg bg-slate-900/75 border border-slate-800 space-y-2">
         <p className="text-[11px] font-medium text-slate-100 leading-snug">
           <span className="text-cyan-400 font-mono-tabular mr-1">Q{currentIdx + 1}.</span>
-          {q.question}
+          {tr(q.question)}
         </p>
 
         <div className="space-y-1.5">
@@ -184,7 +191,7 @@ export const VivaQuizTab: React.FC<VivaQuizTabProps> = ({
                   answered ? 'cursor-default' : 'cursor-pointer'
                 } ${cls}`}
               >
-                <span>{opt}</span>
+                <span>{tr(opt)}</span>
                 {answered && isCorrect && (
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 )}
@@ -199,7 +206,7 @@ export const VivaQuizTab: React.FC<VivaQuizTabProps> = ({
         {answered && (
           <div className="space-y-2 pt-1">
             <p className="text-[10px] text-slate-300 bg-slate-950/80 rounded p-2 border border-slate-800 leading-snug">
-              {q.explanation}
+              {tr(q.explanation)}
             </p>
             <button
               type="button"
@@ -212,7 +219,9 @@ export const VivaQuizTab: React.FC<VivaQuizTabProps> = ({
               }}
               className="w-full py-1.5 px-3 rounded bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
-              <span>{isLast ? 'Finish & View Viva Score' : `Next Question (Q${currentIdx + 2})`}</span>
+              <span>
+                {isLast ? t('finishVivaScore') : `${t('nextQuestion')} (Q${currentIdx + 2})`}
+              </span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

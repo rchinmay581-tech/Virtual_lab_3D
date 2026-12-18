@@ -6,6 +6,7 @@ import {
   extractGraphPoint,
   getGraphSpecForExperiment,
 } from '../utils/examAndGraphEngine';
+import { useI18n, useTranslatedTexts } from '../i18n/I18nContext';
 
 interface LiveGraphPlotterProps {
   experiment: ExperimentConfig;
@@ -26,9 +27,13 @@ export const LiveGraphPlotter: React.FC<LiveGraphPlotterProps> = ({
   onClearPoints,
   onSnapshotReady,
 }) => {
+  const { t } = useI18n();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const spec = useMemo(() => getGraphSpecForExperiment(experiment), [experiment]);
   const fit = useMemo(() => computeLinearFit(points), [points]);
+  const tr = useTranslatedTexts(
+    useMemo(() => [spec.title, spec.xLabel, spec.yLabel], [spec.title, spec.xLabel, spec.yLabel])
+  );
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -117,12 +122,12 @@ export const LiveGraphPlotter: React.FC<LiveGraphPlotterProps> = ({
     ctx.fillStyle = '#94a3b8';
     ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(`${spec.xLabel} (${spec.xUnit})`, padL + plotW / 2, h - 6);
+    ctx.fillText(`${tr(spec.xLabel)} (${spec.xUnit})`, padL + plotW / 2, h - 6);
 
     ctx.save();
     ctx.translate(12, padT + plotH / 2);
     ctx.rotate(-Math.PI / 2);
-    ctx.fillText(`${spec.yLabel} (${spec.yUnit})`, 0, 0);
+    ctx.fillText(`${tr(spec.yLabel)} (${spec.yUnit})`, 0, 0);
     ctx.restore();
 
     // Sorted points for smooth curve or best fit line
@@ -177,13 +182,13 @@ export const LiveGraphPlotter: React.FC<LiveGraphPlotterProps> = ({
     }
 
     onSnapshotReady?.(canvas.toDataURL('image/png'));
-  }, [points, fit, spec, onSnapshotReady]);
+  }, [points, fit, spec, onSnapshotReady, tr]);
 
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <div className="text-[11px] font-semibold text-cyan-300 truncate">{spec.title}</div>
-        <span className="text-[10px] font-mono-tabular text-slate-400">{points.length} pts</span>
+        <div className="text-[11px] font-semibold text-cyan-300 truncate">{tr(spec.title)}</div>
+        <span dir="ltr" className="text-[10px] font-mono-tabular text-slate-400">{points.length} pts</span>
       </div>
 
       <canvas
@@ -194,15 +199,15 @@ export const LiveGraphPlotter: React.FC<LiveGraphPlotterProps> = ({
       />
 
       {fit ? (
-        <div className="px-2.5 py-1.5 rounded bg-slate-900/90 border border-slate-800 flex items-center justify-between text-[11px] font-mono-tabular">
+        <div dir="ltr" className="px-2.5 py-1.5 rounded bg-slate-900/90 border border-slate-800 flex items-center justify-between text-[11px] font-mono-tabular">
           <span className="text-emerald-300">
-            Slope m = {fit.slope.toFixed(3)} {spec.yUnit}/{spec.xUnit}
+            m = {fit.slope.toFixed(3)} {spec.yUnit}/{spec.xUnit}
           </span>
           <span className="text-slate-400">R² = {fit.rSquared.toFixed(3)}</span>
         </div>
       ) : (
         <div className="px-2.5 py-1.5 rounded bg-slate-900/90 border border-slate-800 text-[11px] text-slate-400">
-          Plot ≥ 2 readings to compute linear slope & best-fit curve.
+          {t('plotTwoHint')}
         </div>
       )}
 
@@ -213,7 +218,7 @@ export const LiveGraphPlotter: React.FC<LiveGraphPlotterProps> = ({
           className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 text-[11px] font-semibold rounded bg-cyan-600 hover:bg-cyan-500 text-white cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
-          <span>Plot 3D Point</span>
+          <span>{t('plotPointBtn')}</span>
         </button>
         {points.length > 0 && (
           <button

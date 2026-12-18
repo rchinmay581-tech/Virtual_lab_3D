@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, Eye, ZoomIn } from 'lucide-react';
 import { computeSharpness } from '../data/biologyExperiments';
 import { PH_CHART_COLORS, drawMicroscopeSpecimen } from '../three/proceduralTextures';
 import { ExperimentConfig, RigState } from '../types/lab';
+import { useI18n, useTranslatedText } from '../i18n/I18nContext';
 
 interface OpticalLoupeOverlayProps {
   experiment: ExperimentConfig;
@@ -15,6 +16,8 @@ interface OpticalLoupeOverlayProps {
  * Strip comparison, or Biology specimen slides with focus blur & brightness.
  */
 export const OpticalLoupeOverlay: React.FC<OpticalLoupeOverlayProps> = ({ experiment, rigState }) => {
+  const { t, languageOption } = useI18n();
+  const translatedCaption = useTranslatedText(experiment.eyepieceCaption ?? '');
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [collapsed, setCollapsed] = useState(false);
 
@@ -232,7 +235,7 @@ export const OpticalLoupeOverlay: React.FC<OpticalLoupeOverlayProps> = ({ experi
   const brightness = isBiology ? 0.55 + rigState.mirrorAngle * 1.1 : 1;
 
   return (
-    <div className="no-print bg-slate-950/92 border border-slate-700/75 rounded-lg p-2.5 shadow-xl w-[252px]">
+    <div dir={languageOption.dir} className="no-print bg-slate-950/92 border border-slate-700/75 rounded-lg p-2.5 shadow-xl w-[252px]">
       <button
         type="button"
         onClick={() => setCollapsed((c) => !c)}
@@ -242,24 +245,24 @@ export const OpticalLoupeOverlay: React.FC<OpticalLoupeOverlayProps> = ({ experi
           {isBiology ? <Eye className="w-3.5 h-3.5" /> : <ZoomIn className="w-3.5 h-3.5" />}
           <span>
             {isBiology
-              ? `Eyepiece (${rigState.objectivePower * 10}×)`
+              ? `${t('eyepiece')} (${rigState.objectivePower * 10}×)`
               : isTitration
-                ? 'Meniscus Loupe'
+                ? t('meniscusLoupe')
                 : isPhTile
-                  ? 'pH Paper & Chart'
-                  : 'Scale Loupe'}
+                  ? t('phPaperChart')
+                  : t('scaleLoupe')}
           </span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="text-[11px] font-mono-tabular text-slate-400">
+          <span dir="ltr" className="text-[11px] font-mono-tabular text-slate-400">
             {isBiology
               ? `${sharpness}%`
               : isTitration
                 ? `${rigState.titratedMl.toFixed(2)} mL`
                 : isPhTile
                   ? rigState.litmusTested
-                    ? 'Tested'
-                    : 'Dry'
+                    ? t('tested')
+                    : t('dry')
                   : isVernier
                     ? `${(rigState.jawPositionMm / 10).toFixed(2)} cm`
                     : experiment.subMode === 'spherometer'
@@ -290,8 +293,8 @@ export const OpticalLoupeOverlay: React.FC<OpticalLoupeOverlayProps> = ({ experi
           {isBiology && (
             <p className="mt-1.5 text-[11px] text-slate-400 leading-snug">
               {rigState.slidePlaced
-                ? experiment.eyepieceCaption || 'Adjust Coarse & Fine knobs for > 90% sharpness.'
-                : 'Place specimen slide on stage to view.'}
+                ? translatedCaption || t('adjustKnobsHint')
+                : t('placeSlideHint')}
             </p>
           )}
         </>

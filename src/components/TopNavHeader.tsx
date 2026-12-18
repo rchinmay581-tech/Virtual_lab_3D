@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { BarChart3, BookOpen, Check, Clock, Download, Glasses, Hash, LogOut, Search, ShieldAlert, User, Volume2, VolumeX, Wind } from 'lucide-react';
 import { Discipline, LabMode, StudentAccount } from '../types/lab';
 import { MAX_DISPLAY_NAME_LEN, MAX_ROLL_NUMBER_LEN, isValidRollNumber } from '../services/studentCloudService';
+import { useI18n } from '../i18n/I18nContext';
+import { LanguageSelector } from './LanguageSelector';
 
 export type DisciplineFilter = 'All' | Discipline;
 
@@ -75,6 +77,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
   onExportBackup,
   onLogout,
 }) => {
+  const { t, td } = useI18n();
   const [profileOpen, setProfileOpen] = useState(false);
   const [editName, setEditName] = useState(student?.name ?? '');
   const [editRoll, setEditRoll] = useState(student?.rollNumber ?? '');
@@ -143,7 +146,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            🟢 Practice
+            🟢 {t('practice')}
           </button>
           <button
             type="button"
@@ -154,7 +157,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            🔴 Exam (30M)
+            🔴 {t('exam')}
           </button>
         </div>
 
@@ -169,20 +172,21 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
       {/* Zone 2: Discipline Tabs + Search + Catalog + D3 Performance Dashboard */}
       <div className="flex items-center gap-2 min-w-0 flex-1 justify-center">
         <div className="hidden 2xl:flex items-center gap-1 p-1 bg-slate-900 rounded-md border border-slate-800 shrink-0">
-          {TABS.map((t) => {
-            const active = activeDiscipline === t.id;
+          {TABS.map((tab) => {
+            const active = activeDiscipline === tab.id;
+            const count = tab.id === 'All' ? 90 : 30;
             return (
               <button
-                key={t.id}
+                key={tab.id}
                 type="button"
-                onClick={() => onSelectDiscipline(t.id)}
+                onClick={() => onSelectDiscipline(tab.id)}
                 className={`px-2.5 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'bg-cyan-600 text-white'
                     : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/70'
                 }`}
               >
-                {t.label}
+                {td(tab.id)} ({count})
               </button>
             );
           })}
@@ -197,7 +201,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               onSearchChange(e.target.value);
               onOpenCatalog();
             }}
-            placeholder="Search 90 labs..."
+            placeholder={t('searchLabs')}
             className="w-full pl-8 pr-2.5 py-1.5 text-xs bg-slate-900 border border-slate-800 rounded-md text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500"
           />
         </div>
@@ -208,18 +212,18 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
-          <span>Labs</span>
+          <span>{t('labs')}</span>
           <span className="font-mono-tabular text-slate-400">({completedCount}/90)</span>
         </button>
 
         <button
           type="button"
           onClick={onOpenDashboard}
-          title="Open Lab Performance Dashboard (D3 Radar)"
+          title={t('dashboardTitle')}
           className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-cyan-950/80 hover:bg-cyan-900 text-cyan-200 border border-cyan-700/70 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <BarChart3 className="w-3.5 h-3.5 text-cyan-400" />
-          <span className="hidden md:inline">Performance</span>
+          <span className="hidden md:inline">{t('performance')}</span>
         </button>
 
         {/* WebXR VR Session Toggle Button */}
@@ -230,8 +234,8 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           title={
             xrSupported
               ? xrActive
-                ? 'Exit WebXR VR Lab session'
-                : 'Enter WebXR VR Lab session relative to bench'
+                ? t('exitVr')
+                : t('vrMode')
               : 'WebXR unsupported — connect a VR headset & compatible browser'
           }
           className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-md border transition-colors whitespace-nowrap shrink-0 ${
@@ -244,7 +248,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
         >
           <Glasses className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">
-            {xrActive ? 'Exit VR' : xrSupported ? 'VR Mode' : 'VR N/A'}
+            {xrActive ? t('exitVr') : xrSupported ? t('vrMode') : t('vrNa')}
           </span>
         </button>
       </div>
@@ -272,14 +276,14 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Volume2 className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Loud Audio</span>
+            <span className="hidden sm:inline">{t('loudAudio')}</span>
           </button>
         ) : (
           <>
             <button
               type="button"
               onClick={onToggleAmbience}
-              title="Toggle laboratory ventilation ambience"
+              title={t('ambience')}
               className={`hidden xl:flex items-center gap-1 px-2 py-1.5 text-[11px] font-medium rounded-md border transition-colors whitespace-nowrap cursor-pointer ${
                 ambienceEnabled
                   ? 'bg-emerald-950/90 border-emerald-600/70 text-emerald-300'
@@ -287,7 +291,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               }`}
             >
               <Wind className="w-3.5 h-3.5" />
-              <span>Ambience</span>
+              <span>{t('ambience')}</span>
             </button>
 
             <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-800 rounded-md px-2 py-1">
@@ -315,12 +319,15 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           </>
         )}
 
+        {/* App Language Switcher (English + 22 Indian Languages) */}
+        <LanguageSelector variant="header" />
+
         {student && (
           <div ref={profileBoxRef} className="relative flex items-center gap-1.5 pl-1.5 border-l border-slate-800">
             <button
               type="button"
               onClick={() => setProfileOpen((v) => !v)}
-              title={`${student.name} (${student.identifier}) — Edit Profile`}
+              title={`${student.name} (${student.identifier})`}
               className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-200 max-w-[165px] transition-colors cursor-pointer"
             >
               {student.photoUrl ? (
@@ -343,11 +350,11 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             <button
               type="button"
               onClick={onLogout}
-              title="Sign Out / Switch Google Account"
+              title={t('signOut')}
               className="flex items-center gap-1 px-2 py-1.5 text-[11px] font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 rounded-md transition-colors whitespace-nowrap cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5 text-rose-400" />
-              <span className="hidden md:inline">Sign Out</span>
+              <span className="hidden md:inline">{t('signOut')}</span>
             </button>
 
             {profileOpen && (
@@ -360,7 +367,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                 <form onSubmit={handleSaveProfile} className="space-y-2.5">
                   <div>
                     <label className="block text-[10px] font-medium text-slate-400 mb-1">
-                      Display Name
+                      {t('displayName')}
                     </label>
                     <input
                       type="text"
@@ -372,7 +379,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                   </div>
                   <div>
                     <label className="block text-[10px] font-medium text-slate-400 mb-1">
-                      Roll Number / Student ID
+                      {t('rollNumber')}
                     </label>
                     <div className="relative">
                       <Hash className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -398,10 +405,10 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                       {profileSaved ? (
                         <>
                           <Check className="w-3.5 h-3.5" />
-                          <span>Saved</span>
+                          <span>{t('saved')}</span>
                         </>
                       ) : (
-                        <span>{savingProfile ? 'Saving...' : 'Save Profile'}</span>
+                        <span>{savingProfile ? '...' : t('saveProfile')}</span>
                       )}
                     </button>
                     <button
@@ -410,11 +417,11 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                         onExportBackup();
                         setProfileOpen(false);
                       }}
-                      title="Download JSON backup of your lab progress"
+                      title={t('backup')}
                       className="py-1.5 px-2.5 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-[11px] font-medium flex items-center gap-1 cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5 text-cyan-400" />
-                      <span>Backup</span>
+                      <span>{t('backup')}</span>
                     </button>
                   </div>
                 </form>

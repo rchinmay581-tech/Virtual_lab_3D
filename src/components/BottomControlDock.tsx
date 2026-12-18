@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Camera, ChevronDown, ChevronUp, Minus, Plus, RotateCcw } from 'lucide-react';
 import { CameraPreset, CameraPresetId, ExperimentConfig, LabMode, RigState } from '../types/lab';
 import { LiveEquationBanner } from './LiveEquationBanner';
+import { useI18n, useTranslatedTexts } from '../i18n/I18nContext';
 
 interface BottomControlDockProps {
   experiment: ExperimentConfig;
@@ -22,12 +23,29 @@ export const BottomControlDock: React.FC<BottomControlDockProps> = ({
   onControlAction,
   onResetExperiment,
 }) => {
+  const { t, languageOption } = useI18n();
   const [collapsed, setCollapsed] = useState(false);
   const readouts = experiment.getLiveReadout(rigState);
   const hasSliders = experiment.controls.some((c) => c.type === 'slider');
 
+  const dynamicStrings = useMemo(
+    () => [
+      ...experiment.cameraPresets.map((p) => p.label),
+      ...readouts.map((r) => r.label),
+      ...experiment.controls.flatMap((c) => [
+        c.label,
+        ...(c.options ? c.options.map((o) => o.label) : []),
+      ]),
+    ],
+    [experiment.cameraPresets, experiment.controls, readouts]
+  );
+  const tr = useTranslatedTexts(dynamicStrings);
+
   return (
-    <div className="no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-20 w-[min(940px,95vw)] pointer-events-auto flex flex-col items-center">
+    <div
+      dir={languageOption.dir}
+      className="no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-20 w-[min(940px,95vw)] pointer-events-auto flex flex-col items-center"
+    >
       <LiveEquationBanner experiment={experiment} rigState={rigState} labMode={labMode} />
 
       {/* Collapse / Expand Handle */}
@@ -37,7 +55,7 @@ export const BottomControlDock: React.FC<BottomControlDockProps> = ({
         className="flex items-center gap-1.5 px-3 py-1 rounded-t-md bg-[#0d1424]/95 border border-b-0 border-slate-700/80 text-[11px] font-medium text-slate-300 hover:text-white cursor-pointer"
       >
         {collapsed ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-        <span>{collapsed ? 'Show Controls' : 'Hide Controls'}</span>
+        <span>{collapsed ? t('showControls') : t('hideControls')}</span>
       </button>
 
       {!collapsed && (
@@ -49,7 +67,7 @@ export const BottomControlDock: React.FC<BottomControlDockProps> = ({
               {[
                 {
                   id: 'lab_room' as const,
-                  label: 'Lab Room View',
+                  label: t('labRoomView'),
                   position: [-0.45, 2.35, 5.1] as [number, number, number],
                   target: [0, 0.75, -0.3] as [number, number, number],
                 },
@@ -65,7 +83,7 @@ export const BottomControlDock: React.FC<BottomControlDockProps> = ({
                       : 'bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800'
                   }`}
                 >
-                  {preset.label}
+                  {preset.id === 'lab_room' ? preset.label : tr(preset.label)}
                 </button>
               ))}
             </div>
@@ -73,8 +91,8 @@ export const BottomControlDock: React.FC<BottomControlDockProps> = ({
             <div className="flex flex-wrap items-center gap-4 text-xs">
               {readouts.map((r) => (
                 <div key={r.label} className="flex items-center gap-1.5">
-                  <span className="text-slate-400 text-[11px]">{r.label}:</span>
-                  <span className="font-mono-tabular font-semibold text-cyan-300">{r.value}</span>
+                  <span className="text-slate-400 text-[11px]">{tr(r.label)}:</span>
+                  <span dir="ltr" className="font-mono-tabular font-semibold text-cyan-300">{r.value}</span>
                 </div>
               ))}
               <button
@@ -83,7 +101,7 @@ export const BottomControlDock: React.FC<BottomControlDockProps> = ({
                 className="flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
-                <span>Reset</span>
+                <span>{t('reset')}</span>
               </button>
             </div>
           </div>
@@ -99,7 +117,7 @@ export const BottomControlDock: React.FC<BottomControlDockProps> = ({
                     onClick={() => onControlAction(ctrl.action)}
                     className="px-3 py-1.5 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 rounded transition-colors whitespace-nowrap cursor-pointer"
                   >
-                    {ctrl.label}
+                    {tr(ctrl.label)}
                   </button>
                 );
               }
@@ -117,7 +135,7 @@ export const BottomControlDock: React.FC<BottomControlDockProps> = ({
                         : 'bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800'
                     }`}
                   >
-                    {ctrl.label}: {active ? 'ON' : 'OFF'}
+                    {tr(ctrl.label)}: {active ? t('on') : t('off')}
                   </button>
                 );
               }
@@ -126,7 +144,7 @@ export const BottomControlDock: React.FC<BottomControlDockProps> = ({
                 const curVal = String(ctrl.getValue?.(rigState) ?? '');
                 return (
                   <label key={ctrl.id} className="flex items-center gap-2 text-xs text-slate-300">
-                    <span>{ctrl.label}</span>
+                    <span>{tr(ctrl.label)}</span>
                     <select
                       value={curVal}
                       onChange={(e) => onControlAction(ctrl.action, e.target.value)}
@@ -134,7 +152,7 @@ export const BottomControlDock: React.FC<BottomControlDockProps> = ({
                     >
                       {ctrl.options.map((opt) => (
                         <option key={String(opt.value)} value={String(opt.value)}>
-                          {opt.label}
+                          {tr(opt.label)}
                         </option>
                       ))}
                     </select>
@@ -157,18 +175,18 @@ export const BottomControlDock: React.FC<BottomControlDockProps> = ({
                     key={ctrl.id}
                     className="flex items-center gap-1.5 bg-slate-900/90 border border-slate-800 rounded px-2 py-1 text-xs"
                   >
-                    <span className="text-slate-300 whitespace-nowrap mr-0.5">{ctrl.label}</span>
+                    <span className="text-slate-300 whitespace-nowrap mr-0.5">{tr(ctrl.label)}</span>
                     <button
                       type="button"
                       onClick={() => nudge(-1)}
-                      title={`Decrease ${ctrl.label} by ${step}`}
+                      title={`-${step}`}
                       className="p-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer"
                     >
                       <Minus className="w-3 h-3" />
                     </button>
                     <input
                       type="range"
-                      aria-label={ctrl.label}
+                      aria-label={tr(ctrl.label)}
                       min={min}
                       max={max}
                       step={step}
@@ -179,12 +197,12 @@ export const BottomControlDock: React.FC<BottomControlDockProps> = ({
                     <button
                       type="button"
                       onClick={() => nudge(1)}
-                      title={`Increase ${ctrl.label} by ${step}`}
+                      title={`+${step}`}
                       className="p-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer"
                     >
                       <Plus className="w-3 h-3" />
                     </button>
-                    <span className="font-mono-tabular text-cyan-300 w-14 text-right whitespace-nowrap">
+                    <span dir="ltr" className="font-mono-tabular text-cyan-300 w-14 text-right whitespace-nowrap">
                       {val}
                       {ctrl.unit ? ` ${ctrl.unit}` : ''}
                     </span>
@@ -197,7 +215,7 @@ export const BottomControlDock: React.FC<BottomControlDockProps> = ({
 
             {hasSliders && (
               <span className="hidden lg:inline text-[10px] text-slate-500 ml-auto">
-                Tip: Use ←/→ Arrow keys for precision fine-tuning
+                {t('arrowTip')}
               </span>
             )}
           </div>
