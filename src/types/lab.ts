@@ -209,6 +209,12 @@ export interface ControlSpec {
   action: string;
 }
 
+export interface ReagentVolumeSpec {
+  reagent: string;
+  volume: string;
+  note?: string;
+}
+
 export interface ExperimentConfig {
   id: string;
   number: number;
@@ -219,6 +225,8 @@ export interface ExperimentConfig {
   subMode: string;
   summary: string;
   apparatusList: string[];
+  /** Exact reagent volumes (mL / drops / g) to measure for Chemistry experiments */
+  reagentVolumes?: ReagentVolumeSpec[];
   steps: StepRule[];
   controls: ControlSpec[];
   cameraPresets: CameraPreset[];

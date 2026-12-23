@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { AlertTriangle, Check, ChevronDown, ChevronUp, EyeOff, Lock, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, Check, ChevronDown, ChevronUp, EyeOff, FlaskConical, Lock, ShieldCheck } from 'lucide-react';
 import { ExamScoreBreakdown, ExperimentConfig, LabMode, SafetyAlert } from '../types/lab';
 import { useI18n, useTranslatedTexts } from '../i18n/I18nContext';
 
@@ -35,16 +35,17 @@ export const ProcedureChecklist: React.FC<ProcedureChecklistProps> = ({
     const list = [
       experiment.shortTitle,
       ...experiment.steps.flatMap((s) => [s.instruction, s.hint]),
+      ...(experiment.reagentVolumes ?? []).flatMap((r) => [r.reagent, r.note ?? '']).filter(Boolean),
     ];
     if (safetyAlert?.message) list.push(safetyAlert.message);
     return list;
-  }, [experiment.shortTitle, experiment.steps, safetyAlert?.message]);
+  }, [experiment.shortTitle, experiment.steps, experiment.reagentVolumes, safetyAlert?.message]);
 
   const tr = useTranslatedTexts(dynamicStrings);
   const completedCount = stepUnlocked.filter(Boolean).length;
 
   return (
-    <aside className="no-print fixed top-18 left-4 z-20 w-[312px] max-w-[calc(100vw-2rem)] flex flex-col gap-2 pointer-events-auto">
+    <aside className="no-print fixed top-16 left-4 z-20 w-[318px] max-w-[calc(100vw-2rem)] flex flex-col gap-2 pointer-events-auto">
       {/* Safety Alert Banner */}
       {safetyAlert && (
         <div
@@ -92,7 +93,7 @@ export const ProcedureChecklist: React.FC<ProcedureChecklistProps> = ({
         </button>
 
         {!collapsed && (
-          <div className="p-3 space-y-2.5 max-h-[46vh] overflow-y-auto lab-scroll">
+          <div className="p-3 space-y-2.5 max-h-[54vh] overflow-y-auto lab-scroll">
             {/* Safety & Mode Status Strip */}
             <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-slate-900/90 border border-slate-800 text-[11px]">
               <span className="flex items-center gap-1 text-slate-300">
@@ -107,6 +108,37 @@ export const ProcedureChecklist: React.FC<ProcedureChecklistProps> = ({
                 <span className="text-emerald-300 font-medium">{t('practiceHintsOn')}</span>
               )}
             </div>
+
+            {/* Chemistry Exact Reagent Volumes (mL) Guide */}
+            {experiment.reagentVolumes && experiment.reagentVolumes.length > 0 && (
+              <div className="rounded-md bg-cyan-950/35 border border-cyan-700/50 overflow-hidden">
+                <div className="px-2.5 py-1.5 bg-cyan-950/60 border-b border-cyan-800/50 flex items-center gap-1.5 text-[11px] font-semibold text-cyan-200">
+                  <FlaskConical className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                  <span>{t('reagentVolumes')}</span>
+                </div>
+                <div className="divide-y divide-slate-800/70">
+                  {experiment.reagentVolumes.map((rv, i) => (
+                    <div
+                      key={`${experiment.id}-rv-${i}`}
+                      className="px-2.5 py-1.5 flex items-start justify-between gap-2 text-[11px]"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-slate-200 font-medium leading-tight">{tr(rv.reagent)}</div>
+                        {rv.note && (
+                          <div className="text-[10px] text-slate-400 leading-tight mt-0.5">{tr(rv.note)}</div>
+                        )}
+                      </div>
+                      <span
+                        dir="ltr"
+                        className="font-mono-tabular font-semibold text-cyan-300 bg-slate-900/90 border border-cyan-800/60 rounded px-1.5 py-0.5 text-[10px] whitespace-nowrap shrink-0"
+                      >
+                        {rv.volume}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
               {labMode === 'exam' ? (

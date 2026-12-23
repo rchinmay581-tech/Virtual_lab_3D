@@ -2,11 +2,15 @@ import { labAudio } from '../audio/LabAudioEngine';
 import { ExperimentConfig, RigState } from '../types/lab';
 import { BIOLOGY_EXPERIMENTS } from './biologyExperiments';
 import { CHEMISTRY_EXPERIMENTS } from './chemistryExperiments';
+import { CHEMISTRY_REAGENT_VOLUMES } from './chemistryVolumes';
 import { PHYSICS_EXPERIMENTS } from './physicsExperiments';
 
 export const ALL_EXPERIMENTS: ExperimentConfig[] = [
   ...PHYSICS_EXPERIMENTS,
-  ...CHEMISTRY_EXPERIMENTS,
+  ...CHEMISTRY_EXPERIMENTS.map((exp) => ({
+    ...exp,
+    reagentVolumes: CHEMISTRY_REAGENT_VOLUMES[exp.id] ?? exp.reagentVolumes,
+  })),
   ...BIOLOGY_EXPERIMENTS,
 ];
 

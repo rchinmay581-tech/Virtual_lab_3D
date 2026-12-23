@@ -95,6 +95,33 @@ export const LabRecordPrintSheet: React.FC<LabRecordPrintSheetProps> = ({
         <p className="text-sm text-slate-800">{tr(experiment.summary)}</p>
       </div>
 
+      {/* Reagent Volumes (Chemistry) */}
+      {experiment.reagentVolumes && experiment.reagentVolumes.length > 0 && (
+        <div className="mb-4">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            Reagent Volumes (mL / Quantity)
+          </h2>
+          <table className="w-full border-collapse border border-slate-300 text-xs">
+            <thead>
+              <tr className="bg-slate-100">
+                <th className="border border-slate-300 px-2.5 py-1 text-left">Reagent / Solution</th>
+                <th className="border border-slate-300 px-2.5 py-1 text-left w-44">Volume / Amount</th>
+                <th className="border border-slate-300 px-2.5 py-1 text-left">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {experiment.reagentVolumes.map((rv, i) => (
+                <tr key={i}>
+                  <td className="border border-slate-300 px-2.5 py-1 font-medium">{rv.reagent}</td>
+                  <td className="border border-slate-300 px-2.5 py-1 font-mono font-semibold">{rv.volume}</td>
+                  <td className="border border-slate-300 px-2.5 py-1 text-slate-600">{rv.note ?? '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
       {/* Procedure Steps */}
       <div className="mb-5">
         <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">

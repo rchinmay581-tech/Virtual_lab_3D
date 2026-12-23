@@ -97,6 +97,15 @@ export const EN_UI = {
   adjustKnobsHint: 'Adjust Coarse & Fine knobs for > 90% sharpness.',
   webglPaused: 'WebGL rendering context paused. Restoring 3D laboratory bench...',
   translatingExp: 'Translating experiment...',
+  reagentVolumes: 'Reagent Volumes (mL)',
+  aiTutor: 'AI Tutor',
+  aiTutorTitle: 'AI Lab Tutor',
+  aiTutorSubtitle: 'Context-aware guide for the current experiment',
+  aiTutorPlaceholder: 'Ask about reagent mL, steps, formula, or viva...',
+  aiTutorSend: 'Send',
+  aiTutorClear: 'Clear chat',
+  aiTutorThinking: 'Thinking...',
+  examTimerLabel: 'Exam Time Left',
 } as const;
 
 export type UIKey = keyof typeof EN_UI;

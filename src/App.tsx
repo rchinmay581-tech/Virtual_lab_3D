@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Clock } from 'lucide-react';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
 import { labAudio } from './audio/LabAudioEngine';
 import { auth, googleProvider } from './firebase';
@@ -7,6 +8,7 @@ import {
   subscribeToStudentExperiments,
   upsertStudentProfile,
 } from './services/studentCloudService';
+import { AiTutorDrawer } from './components/AiTutorDrawer';
 import { BottomControlDock } from './components/BottomControlDock';
 import { ExperimentCatalogModal } from './components/ExperimentCatalogModal';
 import { LabPerformanceDashboard } from './components/LabPerformanceDashboard';
@@ -111,6 +113,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [catalogOpen, setCatalogOpen] = useState(false);
   const [dashboardOpen, setDashboardOpen] = useState(false);
+  const [tutorOpen, setTutorOpen] = useState(false);
 
   const [labMode, setLabMode] = useState<LabMode>('practice');
   const [examFactor, setExamFactor] = useState<number>(() => generateExamUnknownFactor());
@@ -403,6 +406,7 @@ export default function App() {
     setAmbienceEnabled(false);
     setCatalogOpen(false);
     setDashboardOpen(false);
+    setTutorOpen(false);
     syncTimersRef.current.forEach((timerId) => window.clearTimeout(timerId));
     syncTimersRef.current.clear();
     void signOut(auth).catch((err) => {
@@ -597,7 +601,7 @@ export default function App() {
 
   // Global keyboard arrow-key precision fine-tuning for active slider control
   useEffect(() => {
-    if (!student || catalogOpen || dashboardOpen) return;
+    if (!student || catalogOpen || dashboardOpen || tutorOpen) return;
     const primarySlider = effectiveExp.controls.find((c) => c.type === 'slider');
     if (!primarySlider) return;
 
@@ -619,7 +623,7 @@ export default function App() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [student, catalogOpen, dashboardOpen, effectiveExp.controls, rigState, handleControlAction]);
+  }, [student, catalogOpen, dashboardOpen, tutorOpen, effectiveExp.controls, rigState, handleControlAction]);
 
   const handleSaveObservation = useCallback(
     (expId: string, data: { fields: Record<string, string>; result: string }) => {
@@ -723,10 +727,11 @@ export default function App() {
             onSearchChange={setSearchQuery}
             onOpenCatalog={() => setCatalogOpen(true)}
             onOpenDashboard={() => setDashboardOpen(true)}
+            onOpenTutor={() => setTutorOpen((v) => !v)}
+            tutorOpen={tutorOpen}
             completedCount={completedIds.length}
             labMode={labMode}
             onToggleLabMode={handleToggleLabMode}
-            examTimerSec={examTimerSec}
             safetyScore={safetyScore}
             audioEnabled={audioEnabled}
             volume={volume}
@@ -779,6 +784,18 @@ export default function App() {
 
           {student && (
             <>
+              {/* Dedicated Non-Overlapping Exam Countdown Pill (below header, centered in open space) */}
+              {labMode === 'exam' && (
+                <div className="no-print fixed top-16 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-950/95 border border-rose-500/70 shadow-lg text-xs font-mono-tabular text-rose-100 pointer-events-none">
+                  <Clock className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                  <span className="font-sans font-medium text-rose-200">{t('examTimerLabel')}:</span>
+                  <span className="font-bold tracking-wider">
+                    {String(Math.floor(examTimerSec / 60)).padStart(2, '0')}:
+                    {String(examTimerSec % 60).padStart(2, '0')}
+                  </span>
+                </div>
+              )}
+
               {/* Top-Left Floating Procedure Checklist & Safety Alert */}
               <ProcedureChecklist
                 experiment={effectiveExp}
@@ -862,6 +879,14 @@ export default function App() {
               experiments={ALL_EXPERIMENTS}
               userRecord={userRecord}
               studentName={student.name}
+            />
+
+            <AiTutorDrawer
+              open={tutorOpen}
+              onClose={() => setTutorOpen(false)}
+              experiment={effectiveExp}
+              rigState={rigState}
+              labMode={labMode}
             />
           </>
         )}

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BarChart3, BookOpen, Check, Clock, Download, Glasses, Hash, LogOut, Search, ShieldAlert, User, Volume2, VolumeX, Wind } from 'lucide-react';
+import { BarChart3, BookOpen, Check, Download, Glasses, Hash, LogOut, Search, ShieldAlert, Sparkles, User, Volume2, VolumeX, Wind } from 'lucide-react';
 import { Discipline, LabMode, StudentAccount } from '../types/lab';
 import { MAX_DISPLAY_NAME_LEN, MAX_ROLL_NUMBER_LEN, isValidRollNumber } from '../services/studentCloudService';
 import { useI18n } from '../i18n/I18nContext';
@@ -14,10 +14,11 @@ interface TopNavHeaderProps {
   onSearchChange: (q: string) => void;
   onOpenCatalog: () => void;
   onOpenDashboard: () => void;
+  onOpenTutor: () => void;
+  tutorOpen: boolean;
   completedCount: number;
   labMode: LabMode;
   onToggleLabMode: (mode: LabMode) => void;
-  examTimerSec: number;
   safetyScore: number;
   audioEnabled: boolean;
   volume: number;
@@ -43,12 +44,6 @@ const TABS: { id: DisciplineFilter; label: string }[] = [
   { id: 'Biology', label: 'Biology (30)' },
 ];
 
-function formatTimer(sec: number): string {
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-}
-
 export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
   activeDiscipline,
   onSelectDiscipline,
@@ -56,10 +51,11 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
   onSearchChange,
   onOpenCatalog,
   onOpenDashboard,
+  onOpenTutor,
+  tutorOpen,
   completedCount,
   labMode,
   onToggleLabMode,
-  examTimerSec,
   safetyScore,
   audioEnabled,
   volume,
@@ -130,17 +126,17 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
   return (
     <header className="no-print relative z-30 h-14 px-3 bg-[#0b101b]/95 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
       {/* Zone 1: Brand Wordmark + Practice/Exam Mode Pill */}
-      <div className="flex items-center gap-2.5 shrink-0">
-        <span className="font-display text-lg font-bold tracking-tight text-slate-100 whitespace-nowrap">
+      <div className="flex items-center gap-2 shrink-0">
+        <span className="font-display text-base xl:text-lg font-bold tracking-tight text-slate-100 whitespace-nowrap">
           OmniLab 3D
         </span>
 
         {/* Practice vs Exam Mode Toggle Pill */}
-        <div className="flex items-center p-0.5 rounded-full bg-slate-900 border border-slate-700/80">
+        <div className="flex items-center p-0.5 rounded-full bg-slate-900 border border-slate-700/80 shrink-0">
           <button
             type="button"
             onClick={() => onToggleLabMode('practice')}
-            className={`px-2.5 py-1 text-[11px] font-semibold rounded-full transition-colors whitespace-nowrap cursor-pointer ${
+            className={`px-2 py-1 text-[11px] font-semibold rounded-full transition-colors whitespace-nowrap cursor-pointer ${
               labMode === 'practice'
                 ? 'bg-emerald-600 text-white'
                 : 'text-slate-400 hover:text-slate-200'
@@ -151,7 +147,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           <button
             type="button"
             onClick={() => onToggleLabMode('exam')}
-            className={`px-2.5 py-1 text-[11px] font-semibold rounded-full transition-colors whitespace-nowrap cursor-pointer ${
+            className={`px-2 py-1 text-[11px] font-semibold rounded-full transition-colors whitespace-nowrap cursor-pointer ${
               labMode === 'exam'
                 ? 'bg-rose-600 text-white'
                 : 'text-slate-400 hover:text-slate-200'
@@ -160,17 +156,10 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             🔴 {t('exam')}
           </button>
         </div>
-
-        {labMode === 'exam' && (
-          <div className="hidden md:flex items-center gap-1 px-2 py-1 rounded bg-rose-950/90 border border-rose-700/70 text-[11px] font-mono-tabular text-rose-200">
-            <Clock className="w-3 h-3 text-rose-400" />
-            <span>{formatTimer(examTimerSec)}</span>
-          </div>
-        )}
       </div>
 
-      {/* Zone 2: Discipline Tabs + Search + Catalog + D3 Performance Dashboard */}
-      <div className="flex items-center gap-2 min-w-0 flex-1 justify-center">
+      {/* Zone 2: Discipline Tabs + Search + Catalog + Performance + AI Tutor + VR */}
+      <div className="flex items-center gap-1.5 min-w-0 flex-1 justify-center">
         <div className="hidden 2xl:flex items-center gap-1 p-1 bg-slate-900 rounded-md border border-slate-800 shrink-0">
           {TABS.map((tab) => {
             const active = activeDiscipline === tab.id;
@@ -180,7 +169,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => onSelectDiscipline(tab.id)}
-                className={`px-2.5 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-2 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'bg-cyan-600 text-white'
                     : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/70'
@@ -192,7 +181,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           })}
         </div>
 
-        <div className="relative flex-1 max-w-[190px] min-w-[100px] hidden sm:block">
+        <div className="relative flex-1 max-w-[170px] min-w-[85px] hidden lg:block">
           <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
@@ -202,28 +191,42 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               onOpenCatalog();
             }}
             placeholder={t('searchLabs')}
-            className="w-full pl-8 pr-2.5 py-1.5 text-xs bg-slate-900 border border-slate-800 rounded-md text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500"
+            className="w-full pl-8 pr-2 py-1.5 text-xs bg-slate-900 border border-slate-800 rounded-md text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500"
           />
         </div>
 
         <button
           type="button"
           onClick={onOpenCatalog}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="flex items-center gap-1.5 px-2 py-1.5 text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
           <span>{t('labs')}</span>
-          <span className="font-mono-tabular text-slate-400">({completedCount}/90)</span>
+          <span className="font-mono-tabular text-slate-400 hidden sm:inline">({completedCount}/90)</span>
         </button>
 
         <button
           type="button"
           onClick={onOpenDashboard}
           title={t('dashboardTitle')}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-cyan-950/80 hover:bg-cyan-900 text-cyan-200 border border-cyan-700/70 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="flex items-center gap-1.5 px-2 py-1.5 text-xs font-medium bg-cyan-950/80 hover:bg-cyan-900 text-cyan-200 border border-cyan-700/70 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <BarChart3 className="w-3.5 h-3.5 text-cyan-400" />
-          <span className="hidden md:inline">{t('performance')}</span>
+          <span className="hidden xl:inline">{t('performance')}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onOpenTutor}
+          title={t('aiTutorTitle')}
+          className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            tutorOpen
+              ? 'bg-indigo-600 border-indigo-400 text-white'
+              : 'bg-indigo-950/85 hover:bg-indigo-900 border-indigo-700/70 text-indigo-200'
+          }`}
+        >
+          <Sparkles className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">{t('aiTutor')}</span>
         </button>
 
         {/* WebXR VR Session Toggle Button */}
@@ -238,7 +241,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                 : t('vrMode')
               : 'WebXR unsupported — connect a VR headset & compatible browser'
           }
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-md border transition-colors whitespace-nowrap shrink-0 ${
+          className={`flex items-center gap-1 px-2 py-1.5 text-xs font-semibold rounded-md border transition-colors whitespace-nowrap shrink-0 ${
             xrActive
               ? 'bg-emerald-600 hover:bg-emerald-500 border-emerald-400 text-white cursor-pointer'
               : xrSupported
@@ -247,7 +250,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           }`}
         >
           <Glasses className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">
+          <span className="hidden xl:inline">
             {xrActive ? t('exitVr') : xrSupported ? t('vrMode') : t('vrNa')}
           </span>
         </button>
